@@ -1,0 +1,26 @@
+GİTHUB ATÖLYESİ  /  UYGULAMA NOTLARI
+
+Deneme projesi
+https://github.com/ozanbaskan/gece-atlasi-atolye
+https://ozanbaskan.github.io/gece-atlasi-atolye/
+
+ChatGPT Free • chatgpt.com
+İlk HTML kodunu, Pages için web adımlarını, tek satır güncellemesini ve ekip/ay görevini ayrı ayrı denedik. Bu akışta kodu kullanıcı GitHub’a aktarır. ChatGPT’nin GitHub eklentisine yazma veya depo yönetim yetkisi verilmedi. Bağlantı ekranı şeması ve “erişim” şablonu, hesabında eklentiyi gören öğrenciler için isteğe bağlıdır.
+
+EVREN • Codex terminali • qwen3.8-flash-next
+Asistanın test kopyasında etkileşimsiz Codex oturumuyla aynı sayfanın HTML kodu, Pages adımları, tek paragraf değişikliği, AGENTS.md okuma, ekip/aciklama görevi ve çakışma çözümü denendi. İki modelin HTML çıktıları farklı olduğu için ortak çalışma örneği ChatGPT Free sürümünden başladı. EVREN’in alternatif sayfası ornek/evren içinde. Bağlı klasörde EVREN, ozanbaskan/gece-atlasi-atolye deposunu ve ekip/deneme dalını doğru tanıdı. İki ajan da Pages ayarlarını kendiliğinden değiştirmedi.
+
+GitHub • doğrulanan kayıtlar
+7184623   İlk HTML sayfası
+e065462   Tek paragraf güncellemesi
+d501950   AGENTS.md
+#1        Açıklama değişikliği
+#3        Kart başlığı değişikliği
+#2        Aynı satır çakışması ve ortak başlık
+c6dbeeb   Üç önerinin birleştiği sürüm
+
+GitHub web arayüzünde depo oluşturuldu, Pages etkinleştirildi, üçüncü PR açıldı, satır farkı, inceleme ve gerçek çakışma ekranları kontrol edildi. Web formunda kişisel e-posta göründüğü için dosya kayıtları ve son birleştirmeler Git üzerinden GitHub’ın noreply adresiyle yapıldı. İlk iki PR GitHub bağlantısıyla açıldı. GitHub CLI kullanılmadı. İlk sayfa, güncelleme ve ekip sürümü aynı Pages adresinde doğrulandı.
+
+Test sınırları
+Üyelik, e-posta ve davet ekranlarının bazıları temsili çizimlerdir. Yeni hesap oluşturulmadı. GitHub ek kimlik doğrulaması istediği için davet gönderme, ikinci hesabın kabulü ve bağımsız onay tamamlanamadı. Çalışma aynı hesapta ayrı dallarla sınandı. Kendi PR’ını onaylama seçeneğinin pasif olduğu görüldü. Şablon veya uyarlama diye işaretlenen metinler kendi projen için doldurulacak önerilerdir. Modeller yanıtlarında farklı kelimeler kullanabilir. Ekran görüntüleri içinde Türkçe tarayıcı çevirisi de var. Kod, dosya ve dal adlarında özgün yazımı koru.
+Ek testte EVREN, ayrı bir Git kopyasında ilk paragrafı bizzat düzenledi. git diff yalnızca bir satırın değiştiğini gösterdi. Bu deneme doğrudan uzaktaki depoya gönderim yapmadı.
