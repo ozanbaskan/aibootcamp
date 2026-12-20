@@ -1,18 +1,30 @@
-# EVREN Asistan 5.0
+# EVREN Asistan · Linux 5.1 / Windows ve macOS 5.0
 
 [Öğrenci rehberi ve indirmeler](https://ozanbaskan.github.io/aibootcamp/) · [27 sayfalık PDF](https://ozanbaskan.github.io/aibootcamp/EVREN-Rehber.pdf)
 
 **ChatGPT masaüstü uygulaması zaten kuruluysa ve sol üst menüde Codex görünüyorsa ilk adımı atlayın.** [EVREN Asistan’ı indirin](https://ozanbaskan.github.io/aibootcamp/#indir) ve görsel rehber için aşağı kaydırın.
 
-İlk kurulumda önce [ChatGPT masaüstü uygulamasını indirin](https://chatgpt.com/download/) ve kurun. Uygulamayı açıp sol üst menüde Codex’i kontrol edin. Tarayıcıdan ChatGPT’ye giriş yapmak yeterli değildir.
+**Pardus ve Linux’ta Codex terminalde açılıyorsa ChatGPT masaüstü kurulumu atlanabilir.** [Linux 5.1 paketini indirin](docs/indir/EVREN-Asistan-5-Linux.deb?raw=true) ve [görsel terminal adımlarını izleyin](https://ozanbaskan.github.io/aibootcamp/#pardus). Eski DEB kurulumunun üzerine güncelleme yapabilirsiniz.
+
+Diğer durumlarda önce [ChatGPT masaüstü uygulamasını indirin](https://chatgpt.com/download/) ve kurun. Uygulamayı açıp sol üst menüde Codex’i kontrol edin. Tarayıcıdan ChatGPT’ye giriş yapmak yeterli değildir.
 
 EVREN Asistan, ChatGPT masaüstü uygulamasını ayrı bir ders profiliyle açar. Normal ChatGPT ayarlarına yazmaz. Geçiş yapmadan önce çalışmanızı kaydedin. Açık ChatGPT ve ona bağlı Codex işlemleri, onay verdiğinizde zorla kapatılır.
+
+## Pardus ve Linux’ta terminalle çalışma
+
+1. Grafik masaüstünde bir terminal açıp `codex --version` ile Codex CLI kurulumunu kontrol edin. Asistan Codex CLI’ı kendisi kurmaz.
+2. Uygulamalar menüsünde EVREN Asistan’ı açın. Yalnızca CLI varsa **EVREN’i kur · Terminal** görünür. İki uygulama da varsa **EVREN’i terminalde aç** seçeneğini kullanın.
+3. Kendi projenize ait bir klasör seçin. Anahtar sorulursa yalnızca asistanın anahtar alanına girin. Açık ChatGPT ve Codex oturumları terminal yolunda kapatılmaz.
+4. Yeni terminalde `/status` ile model sağlayıcısının `evren` ve klasörün doğru olduğunu kontrol edin. Eski sohbetleri aynı proje klasöründe `/resume` ile açabilirsiniz.
+
+![Linux 5.1 terminal seçeneği](docs/img/linux-terminal.png)
+![Codex terminalinde EVREN ve proje izinleri](docs/img/linux-status.png)
 
 ## Öğretmenler için
 
 - Windows 10/11 için ZIP dosyasının tamamını ayıklayın. EVREN Asistan.exe dosyasını açın. PowerShell 5.1 ve .NET Framework kullanan başlatıcı kurulum sırasında konsol açmaz.
 - Apple Silicon için macOS ZIP dosyasını ayıklayın. Uygulama GitHub Actions üzerinde oluşturuldu. Apple geliştirici sertifikası ve noter onayı yoktur. Intel Mac paketi bulunmuyor.
-- Debian, Ubuntu ve Pardus için DEB paketini sistemin paket kurucusuyla yükleyin. Python 3.9+, Tk, libsecret-tools ve çalışan bir masaüstü anahtarlığı gerekir. Asistan /usr/lib/chatgpt/ChatGPT, /opt/ChatGPT/ChatGPT veya /opt/Codex/Codex yollarını tanır. Testler Ubuntu 24.04 ve Debian 12 üzerinde yapıldı. Sınıfta kullanılacak Pardus sürümünde ayrıca deneyin.
+- Debian, Ubuntu ve Pardus için DEB paketini sistemin paket kurucusuyla yükleyin. Python 3.9+, Tk, libsecret-tools, xdg-utils ve bubblewrap gerekir. Anahtar kaydı için masaüstü anahtarlığı kullanılır. Asistan grafik oturumda çalışır. CLI için Xfce Terminal, GNOME Terminal, Konsole, x-terminal-emulator veya xterm gerekir. Terminal desteği Ubuntu 24.04 ve Debian 12 üzerinde Codex CLI 0.172.0 ile denendi. Pardus üzerinde ayrıca doğrulanmalıdır.
 - Paketlerin doğrulanmış yayıncı imzası yoktur. [SHA-256 dosyası](docs/indir/SHA256.txt) ile indirilen kopyaları karşılaştırın. Okul güvenlik ilkelerini değiştirmeyin.
 - Her öğrencinin ayrı sistem hesabı olmalıdır. Ortak hesapta anahtar kaydını kapatın. Kayıt Windows DPAPI, macOS Anahtar Zinciri veya Linux Secret Service üzerinden yapılır. Aynı kullanıcı hesabı anahtara ve sohbetlere erişebilir. Anahtarı sohbete, hata raporuna veya GitHub’a eklemeyin. Açığa çıkmış anahtarı EVREN panelinden iptal edin.
 - Asistan yalnızca anahtar sahibi kabul ederse EVREN koşullarını onaylar. Proje modu workspace-write ve never kullanır. Bazı eylemler engellenir. Proje dışındaki okumalar tamamen engellenmeyebilir. EVREN’e gönderilen içeriklere dikkat edin. Tam erişim yerel kullanıcı yetkileriyle çalışır. Öğrencilere açmayın.

@@ -42,6 +42,49 @@ class Tests(unittest.TestCase):
         with patch.object(e.os,"kill") as kill:
             self.assertFalse(e.stop(Path("/test"),set()))
             kill.assert_not_called()
+
+    @unittest.skipIf(e.MAC,"Linux only")
+    def test_cli_discovery(self):
+        with patch.object(Path,"home",return_value=e.ROOT),patch.dict(os.environ,{"PATH":"."}):
+            self.assertIsNone(e.linux_cli())
+            for version in ("v9.1.1","v22.2.0"):
+                cli=e.ROOT/".nvm/versions/node"/version/"bin/codex"
+                cli.parent.mkdir(parents=True)
+                cli.touch(mode=0o700)
+            self.assertEqual(e.linux_cli(),cli)
+            self.assertEqual(e.cli_env(cli)["PATH"].split(os.pathsep)[0],str(cli.parent))
+            standalone=e.ROOT/".local/bin/codex"
+            standalone.parent.mkdir(parents=True)
+            standalone.touch(mode=0o700)
+            self.assertEqual(e.linux_cli(),standalone)
+
+    @unittest.skipIf(e.MAC,"Linux only")
+    def test_terminal_profile_and_ui(self):
+        e.prepare(e.models(self.data),terminal=True)
+        self.assertFalse((e.PROFILE/".codex-global-state.sqlite").exists())
+        self.assertTrue(e.installed())
+        root=e.tk.Tk()
+        self.addCleanup(root.destroy)
+        with patch.object(e,"linux_cli",return_value=Path("/usr/bin/codex")),patch.object(e,"desktop",return_value=Path("/opt/Codex/Codex")) as desktop,patch.object(e,"terminal_command"),patch.object(e.filedialog,"askdirectory") as folder,patch.object(e,"stop") as stop:
+            app=e.Assistant(root)
+            def buttons():
+                return [w["text"] for w in app.body.winfo_children() if isinstance(w,e.tk.Button)]
+            self.assertIn("EVREN’i terminalde aç",buttons())
+            self.assertIn("Normal ChatGPT’yi aç",buttons())
+            desktop.side_effect=e.Problem("E101")
+            app.home()
+            self.assertIn("Terminal",buttons()[0])
+            self.assertNotIn("Normal ChatGPT’yi aç",buttons())
+            with patch.object(app,"lookup") as lookup:
+                for directory in ("",str(Path.home()),"/"):
+                    folder.return_value=directory
+                    app.begin()
+                    lookup.assert_not_called()
+                folder.return_value=str(e.ROOT)
+                app.begin()
+                lookup.assert_called_once()
+                self.assertEqual(app.project,e.ROOT.resolve())
+            stop.assert_not_called()
     def test_interface(self):
         root=e.tk.Tk()
         self.addCleanup(root.destroy)

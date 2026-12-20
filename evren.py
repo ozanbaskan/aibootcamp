@@ -3,9 +3,11 @@
 import ctypes as ct
 import json, os, plistlib, re, shutil, signal, sqlite3, subprocess as sp
 import sys, tempfile, threading, time, queue, urllib.request, urllib.error, webbrowser
+import socket
 from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox as mb
+from tkinter import filedialog
 
 MAC = sys.platform == "darwin"
 ROOT = Path.home() / ("Library/Application Support/EVREN-Atolye" if MAC else ".local/share/EVREN-Atolye")
@@ -79,6 +81,58 @@ def desktop():
     raise Problem("E101 • Codex içeren ChatGPT masaüstü uygulaması bulunamadı. Eğitmeninden kurulum desteği iste.")
 
 def binary(app):return app.parent.parent/"Resources/codex" if MAC else app.parent/"resources/codex"
+
+def linux_cli():
+    if MAC:return None
+    home=Path.home()
+    paths=[Path(p) for p in os.get_exec_path() if os.path.isabs(p)]
+    paths.extend(home/p for p in (".local/bin",".codex/bin",".npm-global/bin",".volta/bin",".cargo/bin",".local/share/pnpm",".bun/bin"))
+    versions=(home/".nvm/versions/node").glob("v*/bin")
+    paths.extend(sorted(versions,key=lambda p:tuple(map(int,re.findall(r"\d+",p.parent.name))),reverse=True))
+    for folder in paths:
+        exe=folder/"codex"
+        if exe.is_file() and os.access(exe,os.X_OK):return exe
+    return None
+
+def terminal_command():
+    for name,flag in (("xfce4-terminal","-x"),("gnome-terminal","--"),("konsole","-e"),("x-terminal-emulator","-e"),("xterm","-e")):
+        path=shutil.which(name,path="/usr/bin:/bin")
+        if path:return [path,flag]
+    raise Problem("E128 • Terminal uygulaması bulunamadı. Okulun bilişim sorumlusundan destek iste.")
+
+def cli_env(cli):
+    env=environment()
+    env["PATH"]=str(cli.parent)+os.pathsep+env.get("PATH",os.defpath)
+    return env
+
+def check_cli(cli):
+    try:
+        r=sp.run([str(cli),"--version"],env=cli_env(cli),capture_output=True,timeout=10,cwd=Path.home())
+        if r.returncode==0 and b"codex-cli" in r.stdout:return
+    except (OSError,sp.TimeoutExpired):pass
+    raise Problem("E129 • Codex CLI çalışmadı. Terminalde codex --version komutunu kontrol et.")
+
+def launch_cli(cli,project,key,model):
+    # Desktop terminals can reuse a running server. Hand off the key only to
+    # the one-shot helper, never to the emulator, command line or a disk file.
+    helper=Path(__file__).resolve().with_name("terminal_session.py")
+    try:
+        with tempfile.TemporaryDirectory(prefix="evren-",dir="/tmp") as tmp, socket.socket(socket.AF_UNIX) as server:
+            endpoint=tmp+"/start"
+            server.bind(endpoint)
+            server.listen(1)
+            server.settimeout(14)
+            cmd=terminal_command()+["/usr/bin/python3","-I",str(helper),endpoint,str(cli),str(project),str(PROFILE),model]
+            p=sp.Popen(cmd,env=environment(),cwd=Path.home(),start_new_session=True,stdin=sp.DEVNULL,stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+            with server.accept()[0] as peer:
+                peer.settimeout(12)
+                peer.sendall(key.encode("ascii"))
+                peer.shutdown(socket.SHUT_WR)
+                if peer.recv(1)!=b"1":raise Problem("E130 • Codex açılamadı. Terminalde görünen hatayı kontrol et.")
+            return p
+    except OSError:
+        raise Problem("E128 • Terminal açılamadı. Terminal uygulamanı ve Codex kurulumunu kontrol et.") from None
+
 def processes(app):
     # Only match this installation, this user and the desktop's own helper tree.
     rows={}
@@ -161,7 +215,7 @@ def installed():
     cfg=PROFILE/"config.toml"
     return cfg.is_file() and (PROFILE/"models.json").is_file() and 'model_provider = "evren"' in cfg.read_text()
 
-def prepare(items,repair=False):
+def prepare(items,repair=False,terminal=False):
     if ROOT.is_symlink() or PROFILE.is_symlink():raise Problem("Profil yolu doğrulanamadı.")
     PROFILE.mkdir(parents=True,exist_ok=True,mode=0o700)
     PROFILE.chmod(0o700)
@@ -196,7 +250,7 @@ requires_openai_auth = false
 '''+other
     write(catalog,json.dumps({"models":items}))
     write(cfg,text)
-    menu()
+    if not terminal:menu()
 
 def environment(key=None):
     env=os.environ.copy()
@@ -206,13 +260,19 @@ def environment(key=None):
     for name in ("LD_LIBRARY_PATH","TK_LIBRARY","TCL_LIBRARY","PYTHONPATH"):env.pop(name,None)
     return env
 
-def probe(app):
-    with tempfile.TemporaryDirectory(prefix="evren-") as d:
+def probe(app,cli=None):
+    # Codex refuses to create its Linux sandbox helper links under /tmp.
+    with tempfile.TemporaryDirectory(prefix=".evren-check-",dir=None if MAC else Path.home()) as d:
         p=Path(d)/"proje"
         p.mkdir()
-        env=environment()
+        env=cli_env(cli) if cli else environment()
         env["CODEX_HOME"]=d
-        r=sp.run([str(binary(app)),"sandbox","--permission-profile",":workspace","--","/usr/bin/touch","test.txt"],cwd=p,env=env,capture_output=True,timeout=25)
+        exe=str(cli or binary(app))
+        if cli:check_cli(cli)
+        r=sp.run([exe,"sandbox","--permission-profile",":workspace","--","/usr/bin/touch","test.txt"],cwd=p,env=env,capture_output=True,timeout=25)
+        if cli and r.returncode and b"--permission-profile" in r.stderr:
+            r=sp.run([exe,"sandbox","-c",'sandbox_mode="workspace-write"',"--","/usr/bin/touch","test.txt"],cwd=p,env=env,capture_output=True,timeout=25)
+        if cli and (r.returncode or not (p/"test.txt").exists()):raise Problem("E119 • Codex CLI proje modunda yazamadı. Codex CLI sürümünü ve bubblewrap kurulumunu okulun bilişim sorumlusuyla kontrol et.")
         if r.returncode or not (p/"test.txt").exists():raise Problem("E119 • Proje alanına yazılamadı. ChatGPT ve sistem güncellemelerini kontrol et.")
 
 def launch(app,key=None):
@@ -242,7 +302,7 @@ class Assistant:
         tk.Label(self.left,text="◉  EVREN",font=("Helvetica",22,"bold"),fg="white",bg=NAVY).pack(anchor="w",padx=24,pady=32)
         self.list=tk.Label(self.left,anchor="w",justify="left",fg="#77f1d0",bg=NAVY,font=("Helvetica",13,"bold"))
         self.list.pack(anchor="w",padx=24,pady=18)
-        tk.Label(self.left,text=("macOS" if MAC else "Linux")+"     /     Sürüm 5.0",bg=NAVY,fg="#bcd5ef").pack(side="bottom",pady=28)
+        tk.Label(self.left,text="macOS     /     Sürüm 5.0" if MAC else "Linux     /     Sürüm 5.1",bg=NAVY,fg="#bcd5ef").pack(side="bottom",pady=28)
         self.body=tk.Frame(root,bg=BG)
         self.body.pack(fill="both",expand=True,padx=30,pady=21)
         self.events=queue.Queue()
@@ -279,11 +339,20 @@ class Assistant:
         return w
     def home(self):
         self.token=""
+        self.cli=None
         self.save=self.manage=self.repair=False
-        self.page("Nasıl devam etmek istersin?","Oturum değiştirirken önce çalışmalarını kaydet. Ders sohbetleri bu kullanıcı hesabında kalır.")
+        cli=linux_cli()
+        try:desktop()
+        except Problem:has_app=False
+        else:has_app=True
+        only_cli=cli and not has_app
         ready=installed()
-        self.btn("EVREN’i çalıştır    →" if ready else "EVREN’i kur    →",self.begin,True)
-        self.btn("Normal ChatGPT’yi aç",lambda:self.switch(True))
+        if has_app and cli and ready:self.win.geometry("820x610")
+        self.page("Nasıl devam etmek istersin?","Codex CLI bulundu. Bir proje klasörü seç. EVREN yeni bir terminalde açılacak." if only_cli else "Oturum değiştirirken önce çalışmalarını kaydet. Ders sohbetleri bu kullanıcı hesabında kalır.")
+        label="EVREN’i çalıştır" if ready else "EVREN’i kur"
+        self.btn(label+("  ·  Terminal" if only_cli else "")+"    →",self.begin,True)
+        if cli and has_app:self.btn("EVREN’i terminalde aç",lambda:self.begin(terminal=True))
+        if has_app or MAC:self.btn("Normal ChatGPT’yi aç",lambda:self.switch(True))
         self.btn("Anahtar yönetimi",self.keys)
         if ready:self.btn("EVREN’i tekrar kur",lambda:self.begin(True))
         self.btn("Uzaktan yardım",self.support)
@@ -319,11 +388,24 @@ class Assistant:
         if mb.askyesno("EVREN","Bu hesaptaki anahtar kaydı silinsin mi?",default="no"):
             self.page("Kayıt siliniyor…")
             self.task(lambda:vault("delete"),lambda _:self.home())
-    def begin(self,repair=False):
+    def begin(self,repair=False,terminal=False):
         if repair and not mb.askyesno("EVREN","Modeller ve proje ayarları yenilensin mi? Sohbetler ve anahtar korunur.",default="no"):return
         self.repair=repair
+        self.cli=None
         try:self.app=desktop()
-        except Problem as ex:return self.fail(str(ex))
+        except Problem as ex:
+            if MAC:return self.fail(str(ex))
+            self.app=None
+        if terminal or not self.app:
+            self.cli=linux_cli()
+            if not self.cli:return self.fail("E101 • ChatGPT masaüstü veya Codex CLI bulunamadı. Terminalde codex --version komutunu dene.")
+            try:terminal_command()
+            except Problem as ex:return self.fail(str(ex))
+            folder=filedialog.askdirectory(parent=self.win,title="EVREN için kendi proje klasörünü seç",mustexist=True)
+            if not folder:return self.home()
+            self.project=Path(folder).resolve()
+            if self.project in (Path("/"),Path.home().resolve()) or not self.project.is_dir() or not os.access(self.project,os.W_OK|os.X_OK):
+                return self.fail("E131 • Yazabildiğin bir proje klasörü seç. Örneğin Belgeler içinde yeni bir Site klasörü oluştur.")
         self.lookup()
     def lookup(self,checking=False):
         self.page("Anahtarlık kontrol ediliyor…",n=1)
@@ -396,8 +478,24 @@ class Assistant:
             return
         self.items=items
         self.page("Proje modu hazırlanıyor…",n=3)
+        if self.cli:
+            self.task(lambda:probe(None,self.cli),lambda _:self.start_terminal())
+            return
         if self.repair or not installed():self.task(lambda:probe(self.app),lambda _:self.switch())
         else:self.switch()
+    def start_terminal(self):
+        self.page("Terminal hazırlanıyor…","Proje klasörü • "+self.project.name,n=4)
+        def run():
+            prepare(self.items,self.repair,terminal=True)
+            return launch_cli(self.cli,self.project,self.token,self.items[0]["slug"])
+        self.task(run,lambda _:self.terminal_ready())
+    def terminal_ready(self):
+        self.token=""
+        self.page("Codex terminali açıldı","Kendi proje klasörün açıldıysa güven sorusunu yanıtla. /status ile modeli ve klasörü kontrol et.",6)
+        self.txt("EVREN / "+self.items[0]["slug"]+"   ·   "+self.project.name,12,GREEN,True)
+        self.txt("İlk mesajını terminale yaz. Eski ders sohbetlerin için /resume kullan. Bu asistanı kapatabilirsin.")
+        self.btn("Ana menü",self.home)
+        self.btn("Asistanı kapat",self.win.destroy,True)
     def switch(self,normal=False):
         try:
             app=desktop()
