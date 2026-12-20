@@ -1,0 +1,31 @@
+name: EVREN macOS help
+on:
+  push:
+    branches: [test/evren-macos-5]
+    paths: [test_help.py, .github/workflows/help.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  attended:
+    runs-on: macos-15
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify client and test the help button on an ephemeral runner
+        run: |
+          curl -fsSL --retry 2 -o client.dmg https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg
+          echo '9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a  client.dmg' | shasum -a 256 -c -
+          mkdir media
+          hdiutil attach client.dmg -readonly -nobrowse -mountpoint "$PWD/media"
+          mkdir -p "$HOME/Applications"
+          cp -R media/*.app "$HOME/Applications/"
+          hdiutil detach "$PWD/media"
+          python test_help.py > "$RUNNER_TEMP/help-test.log" 2>&1 || { grep -E '^AssertionError:' "$RUNNER_TEMP/help-test.log" || true; exit 1; }
+          grep '^PASS:' "$RUNNER_TEMP/help-test.log"
+
