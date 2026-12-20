@@ -12,8 +12,7 @@ ROOT = Path.home() / ("Library/Application Support/EVREN-Atolye" if MAC else ".l
 PROFILE = ROOT / "Ders"
 BASE = "https://evren-llmapi.ssyz.org.tr/v1"
 APPID = "tr.org.ssyz.evren.atolye"
-EXT = "MS-vsliveshare.vsliveshare"
-STORE = "https://marketplace.visualstudio.com/items?itemName=" + EXT
+STORE = "https://rustdesk.com/docs/en/client/"
 class Problem(Exception): pass
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**kw):return None
@@ -295,18 +294,20 @@ class Assistant:
         self.btn("Anahtar yönetimi",self.keys)
         self.btn("Ana menü",self.home,True)
     def support(self):
-        self.page("Eğitmeninle terminal paylaş","VS Code’da Live Share eklentisini aç. Özel dosyalarını kapat. Paylaşımı başlat ve bağlantıyı yalnızca doğruladığın eğitmene özel olarak ilet.")
-        self.txt("Katılımcıları kontrol et. Share Terminal → Read/write tüm katılımcılara hesabınla komut çalıştırma yetkisi verir. Bitince terminali kapat ve Stop Collaboration Session seç.")
-        self.btn("VS Code’da aç",self.open_support,True)
-        self.btn("Eklenti sayfası",lambda:webbrowser.open(STORE))
+        self.page("Uzaktan yardım  ·  RustDesk","Eğitmenini doğrula ve özel dosyalarını kapat. RustDesk’te sadece cihaz kimliğini özel olarak ilet. Şifre veya API anahtarı paylaşma.")
+        self.txt("Bağlantıyı kendin kabul et. Klavye ve fare izni eğitmenine komut çalıştırma yetkisi verir. İş bitince bağlantıyı kes ve RustDesk’i kapat.")
+        self.btn("RustDesk’i aç",self.open_support,True)
+        self.btn("Resmî kurulum sayfası",lambda:webbrowser.open(STORE))
         self.btn("Ana menü",self.home)
     def open_support(self):
-        url="vscode:extension/"+EXT
-        try:
-            if MAC:sp.run(["/usr/bin/open",url],check=True)
-            elif shutil.which("code"):sp.Popen(["code","--open-url",url],env=environment())
-            else:sp.run(["xdg-open",url],check=True)
-        except (OSError,sp.SubprocessError):webbrowser.open(STORE)
+        paths=[Path("/Applications/RustDesk.app"),Path.home()/"Applications/RustDesk.app"] if MAC else [Path("/usr/bin/rustdesk"),Path("/usr/local/bin/rustdesk")]
+        for path in paths:
+            if not path.exists():continue
+            try:
+                sp.Popen(["/usr/bin/open",str(path)] if MAC else [str(path)],env=environment())
+                return
+            except OSError:break
+        webbrowser.open(STORE)
     def keys(self):
         self.manage=True
         self.page("Anahtar yönetimi","Değişiklikler sonraki açılışta uygulanır. Yerel kaydı silmek EVREN panelindeki anahtarı iptal etmez.")
