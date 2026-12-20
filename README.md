@@ -1,3 +1,23 @@
-# Yapay zekâ atölyesi
+# EVREN Asistan 5.0
 
-EVREN ile yazılım geliştirme atölyesi. API anahtarlarını ve kişisel bilgileri depoya eklemeyin.
+[Öğrenci rehberi ve indirmeler](https://ozanbaskan.github.io/aibootcamp/) · [26 sayfalık PDF](https://ozanbaskan.github.io/aibootcamp/EVREN-Rehber.pdf)
+
+Asistan, Codex içeren ChatGPT masaüstü uygulamasını ayrı bir EVREN ders profiliyle açar. Önceden kurulu ChatGPT gerekir. Normal ChatGPT ayarlarına yazmaz. Geçiş yapmadan önce çalışmanızı kaydedin. Açık ChatGPT ve ona bağlı Codex işlemleri, onay verdiğinizde zorla kapatılır.
+
+## Öğretmenler için
+
+- Windows 10/11 için ZIP dosyasının tamamını ayıklayın. EVREN Asistan.exe dosyasını açın. PowerShell 5.1 ve .NET Framework kullanan başlatıcı kurulum sırasında konsol açmaz.
+- Apple Silicon için macOS ZIP dosyasını ayıklayın. Uygulama GitHub Actions üzerinde oluşturuldu. Apple geliştirici sertifikası ve noter onayı yoktur. Intel Mac paketi bulunmuyor.
+- Debian, Ubuntu ve Pardus için DEB paketini sistemin paket kurucusuyla yükleyin. Python 3.9+, Tk, libsecret-tools ve çalışan bir masaüstü anahtarlığı gerekir. Asistan /usr/lib/chatgpt/ChatGPT, /opt/ChatGPT/ChatGPT veya /opt/Codex/Codex yollarını tanır. Testler Ubuntu 24.04 ve Debian 12 üzerinde yapıldı. Sınıfta kullanılacak Pardus sürümünde ayrıca deneyin.
+- Paketlerin doğrulanmış yayıncı imzası yoktur. [SHA-256 dosyası](docs/indir/SHA256.txt) ile indirilen kopyaları karşılaştırın. Okul güvenlik ilkelerini değiştirmeyin.
+- Her öğrencinin ayrı sistem hesabı olmalıdır. Ortak hesapta anahtar kaydını kapatın. Kayıt Windows DPAPI, macOS Anahtar Zinciri veya Linux Secret Service üzerinden yapılır. Aynı kullanıcı hesabı anahtara ve sohbetlere erişebilir. Anahtarı sohbete, hata raporuna veya GitHub’a eklemeyin. Açığa çıkmış anahtarı EVREN panelinden iptal edin.
+- Asistan yalnızca anahtar sahibi kabul ederse EVREN koşullarını onaylar. Proje modu workspace-write ve never kullanır. Bazı eylemler engellenir. Proje dışındaki okumalar tamamen engellenmeyebilir. EVREN’e gönderilen içeriklere dikkat edin. Tam erişim yerel kullanıcı yetkileriyle çalışır. Öğrencilere açmayın.
+- Model sırası önce qwen3.8-flash-next, sonra deepseek-v4.1-flash ve glm-5.3 şeklindedir. Kullanılabilir modeller hesaba bağlıdır. Sonraki açılışlar profilin mevcut modelini tercih eder. Başlatıcı her açılışta ücretli model denemesi yapmaz.
+- Önce Windows için Hızlı Yardım veya üç sistem için [RustDesk](https://rustdesk.com/docs/en/client/) gibi kurumun onayladığı bir istemciyi hazırlayın. Asistan bu istemcileri açar. Kendisi servis kurmaz, kendiliğinden bağlantı başlatmaz ve komut dinlemez. RustDesk ayrıca kurulduğunda kendi hizmetlerini yükleyebilir. Erişimi her bağlantı için elle onay ve görünür oturumla sınırlayın. Kalıcı parola veya gözetimsiz erişim kullanmayın. Oturum sonunda bağlantıyı kesin. Anahtar ekranı açıkken paylaşım yapmayın.
+- Windows’ta [Hızlı Yardım](https://support.microsoft.com/en-gb/windows/apps/solve-pc-problems-remotely-using-quick-assist) ile eğitmen kod üretir, öğrenci kodu girer. Görüntüleme ve denetim için ayrı izinler vardır. RustDesk’te eğitmen cihaz kimliğiyle istekte bulunur, öğrenci onaylar. İşletim sisteminin ekran paylaşımı ve erişilebilirlik izinleri gerekebilir. Bu kontrol proje modundan bağımsızdır.
+
+## Kaynaklar
+
+Unix uygulaması evren.py, Linux paket üreticisi build-deb.sh, Windows kaynakları windows klasöründedir. macOS iş akışı uygulamayı paketler. test_evren.py kişisel veriler yerine geçici profilleri kullanır. test_help.py yalnızca izole test masaüstüne yöneliktir.
+
+ChatGPT’nin izin menüsünü görünür yapmak için asistan yalnızca EVREN profilindeki masaüstü durumunu yedekleyerek günceller. Bu uygulamaya özgü ayarlar yeni sürümlerde değişebilir. İlk tanıtım ekranı bir kez çıkabilir. Ders öncesi model adını ve izin menüsünü kontrol edin.

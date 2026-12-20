@@ -1,0 +1,3 @@
+14e1fca4e50f14567a485f31c85fac8071459d85dfd6960c1baff1faf7c81a2d  EVREN-Asistan-5-Linux.deb
+4e7ce5cea8f720de6f15ae5d7024b9902b819268d9d561f613cc66032ae5acf3  EVREN-Asistan-5-macOS-Apple-Silicon.zip
+046cafaba3e4150379d00b74876a43f2c16ca25f40bda5cb877a00faab054d70  EVREN-Asistan-5-Windows.zip
