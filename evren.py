@@ -347,15 +347,30 @@ class Assistant:
         else:has_app=True
         only_cli=cli and not has_app
         ready=installed()
-        if has_app and cli and ready:self.win.geometry("820x610")
-        self.page("Nasıl devam etmek istersin?","Codex CLI bulundu. Bir proje klasörü seç. EVREN yeni bir terminalde açılacak." if only_cli else "Oturum değiştirirken önce çalışmalarını kaydet. Ders sohbetleri bu kullanıcı hesabında kalır.")
         label="EVREN’i çalıştır" if ready else "EVREN’i kur"
-        self.btn(label+("  ·  Terminal" if only_cli else "")+"    →",self.begin,True)
-        if cli and has_app:self.btn("EVREN’i terminalde aç",lambda:self.begin(terminal=True))
+        if cli and has_app:
+            self.page(label,"ChatGPT ve Codex CLI bulundu. Bu oturum için birini seç. İkisi de aynı EVREN ders profilini kullanır.")
+            self.choices()
+        else:
+            self.page("Nasıl devam etmek istersin?","Codex CLI bulundu. Bir proje klasörü seç. EVREN yeni bir terminalde açılacak." if only_cli else "Oturum değiştirirken önce çalışmalarını kaydet. Ders sohbetleri bu kullanıcı hesabında kalır.")
+            self.btn(label+("  ·  Terminal" if only_cli else "")+"    →",self.begin,True)
         if has_app or MAC:self.btn("Normal ChatGPT’yi aç",lambda:self.switch(True))
         self.btn("Anahtar yönetimi",self.keys)
-        if ready:self.btn("EVREN’i tekrar kur",lambda:self.begin(True))
+        if ready:self.btn("EVREN’i tekrar kur",self.reinstall if cli and has_app else lambda:self.begin(True))
         self.btn("Uzaktan yardım",self.support)
+    def choices(self,repair=False):
+        row=tk.Frame(self.body,bg=BG)
+        row.pack(fill="x",pady=6)
+        for i,(title,desc) in enumerate([("ChatGPT masaüstü","Pencerede aç"),("Codex terminali","Proje klasörü seç")]):
+            row.grid_columnconfigure(i,weight=1,uniform="launch")
+            tk.Button(row,text=title+"\n"+desc,command=lambda terminal=bool(i):self.begin(repair,terminal),
+                      font=("Helvetica",11,"bold"),relief="flat",highlightthickness=0,
+                      fg="white",bg=GREEN,activebackground="#07564d",activeforeground="white",
+                      cursor="hand2",pady=11).grid(row=0,column=i,sticky="ew",padx=(0,5) if i==0 else (5,0))
+    def reinstall(self):
+        self.page("EVREN’i tekrar kur","Ayarları yeniledikten sonra EVREN’i nerede açmak istersin?")
+        self.choices(True)
+        self.btn("Ana menü",self.home)
     def fail(self,why):
         self.token=""
         self.page("Yardım",why)

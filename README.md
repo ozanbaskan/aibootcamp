@@ -13,10 +13,11 @@ EVREN Asistan, ChatGPT masaüstü uygulamasını ayrı bir ders profiliyle açar
 ## Pardus ve Linux’ta terminalle çalışma
 
 1. Grafik masaüstünde bir terminal açıp `codex --version` ile Codex CLI kurulumunu kontrol edin. Asistan Codex CLI’ı kendisi kurmaz.
-2. Uygulamalar menüsünde EVREN Asistan’ı açın. Yalnızca CLI varsa **EVREN’i kur · Terminal** görünür. İki uygulama da varsa **EVREN’i terminalde aç** seçeneğini kullanın.
+2. Uygulamalar menüsünde EVREN Asistan’ı açın. Yalnızca CLI varsa **EVREN’i kur · Terminal** görünür. İkisi de kuruluysa **ChatGPT masaüstü** veya **Codex terminali** seçeneklerinden birini seçin. Terminal için aşağıdaki adımlarla devam edin.
 3. Kendi projenize ait bir klasör seçin. Anahtar sorulursa yalnızca asistanın anahtar alanına girin. Açık ChatGPT ve Codex oturumları terminal yolunda kapatılmaz.
 4. Yeni terminalde `/status` ile model sağlayıcısının `evren` ve klasörün doğru olduğunu kontrol edin. Eski sohbetleri aynı proje klasöründe `/resume` ile açabilirsiniz.
 
+![Masaüstü ve terminal seçenekleri](docs/img/linux-choice.png)
 ![Linux 5.1 terminal seçeneği](docs/img/linux-terminal.png)
 ![Codex terminalinde EVREN ve proje izinleri](docs/img/linux-status.png)
 

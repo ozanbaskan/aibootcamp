@@ -7,7 +7,7 @@ mkdir -p "$base/DEBIAN" "$base/usr/share/applications" "$base/usr/share/evren-as
 chmod 755 "$base" "$base/DEBIAN"
 cat > "$base/DEBIAN/control" <<'END'
 Package: evren-asistan
-Version: 5.1-1
+Version: 5.1-2
 Section: education
 Priority: optional
 Architecture: all

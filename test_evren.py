@@ -69,7 +69,16 @@ class Tests(unittest.TestCase):
             app=e.Assistant(root)
             def buttons():
                 return [w["text"] for w in app.body.winfo_children() if isinstance(w,e.tk.Button)]
-            self.assertIn("EVREN’i terminalde aç",buttons())
+            def choices():
+                return [w for row in app.body.winfo_children() if isinstance(row,e.tk.Frame) for w in row.winfo_children()]
+            self.assertEqual([w["text"].splitlines()[0] for w in choices()],["ChatGPT masaüstü","Codex terminali"])
+            with patch.object(app,"begin") as begin:
+                for repair in (False,True):
+                    if repair:app.reinstall()
+                    for i,choice in enumerate(choices()):
+                        choice.invoke()
+                        begin.assert_called_with(repair,bool(i))
+            app.home()
             self.assertIn("Normal ChatGPT’yi aç",buttons())
             desktop.side_effect=e.Problem("E101")
             app.home()
