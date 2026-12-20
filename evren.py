@@ -302,7 +302,7 @@ class Assistant:
         tk.Label(self.left,text="◉  EVREN",font=("Helvetica",22,"bold"),fg="white",bg=NAVY).pack(anchor="w",padx=24,pady=32)
         self.list=tk.Label(self.left,anchor="w",justify="left",fg="#77f1d0",bg=NAVY,font=("Helvetica",13,"bold"))
         self.list.pack(anchor="w",padx=24,pady=18)
-        tk.Label(self.left,text="macOS     /     Sürüm 5.0" if MAC else "Linux     /     Sürüm 5.1",bg=NAVY,fg="#bcd5ef").pack(side="bottom",pady=28)
+        tk.Label(self.left,text="macOS     /     Sürüm 5.0" if MAC else "Linux     /     Sürüm 5.1-3",bg=NAVY,fg="#bcd5ef").pack(side="bottom",pady=28)
         self.body=tk.Frame(root,bg=BG)
         self.body.pack(fill="both",expand=True,padx=30,pady=21)
         self.events=queue.Queue()
@@ -416,11 +416,46 @@ class Assistant:
             if not self.cli:return self.fail("E101 • ChatGPT masaüstü veya Codex CLI bulunamadı. Terminalde codex --version komutunu dene.")
             try:terminal_command()
             except Problem as ex:return self.fail(str(ex))
-            folder=filedialog.askdirectory(parent=self.win,title="EVREN için kendi proje klasörünü seç",mustexist=True)
-            if not folder:return self.home()
-            self.project=Path(folder).resolve()
-            if self.project in (Path("/"),Path.home().resolve()) or not self.project.is_dir() or not os.access(self.project,os.W_OK|os.X_OK):
-                return self.fail("E131 • Yazabildiğin bir proje klasörü seç. Örneğin Belgeler içinde yeni bir Site klasörü oluştur.")
+            return self.pick_project()
+        self.lookup()
+    def pick_project(self):
+        folder=filedialog.askdirectory(parent=self.win,title="Projenin klasörünü seç • Örneğin İlk Sitem",initialdir=str(Path.home()),mustexist=True)
+        if not folder:return self.home()
+        self.use_project(Path(folder))
+    def project_options(self,reason,allow_new=True):
+        self.page("Proje klasörünü seç",reason)
+        if allow_new:
+            self.txt("İstersen ev klasöründe EVREN-Projem adlı boş bir klasör açabilirim. Bu ad kullanılıyorsa sonuna numara eklerim.",11)
+            self.btn("Yeni proje oluştur ve devam et",self.new_project,True)
+        self.btn("Başka klasör seç",self.pick_project,not allow_new)
+        self.btn("Ana menü",self.home)
+    def new_project(self):
+        for i in range(1,101):
+            path=Path.home()/("EVREN-Projem" if i==1 else f"EVREN-Projem-{i}")
+            try:path.mkdir(mode=0o700)
+            except FileExistsError:continue
+            except OSError:break
+            return self.use_project(path)
+        self.project_options("Ev klasöründe yeni proje oluşturulamadı. Yazma iznin olan bir klasör seç veya öğretmeninden yardım iste.",False)
+    def use_project(self,path):
+        try:
+            project=path.resolve(strict=True)
+            if project==Path.home().resolve():
+                return self.project_options("Ev klasörünün tamamını seçtin. Yalnızca bu projeye ait dosyaların bulunduğu bir alt klasör seç.")
+            if project==Path(project.anchor):
+                return self.project_options("Bilgisayarın kök dizinini seçtin. Projen için ayrı bir klasör kullan.")
+            if not project.is_dir():raise NotADirectoryError
+            # A shared or read-only mount may pass a permissions check but reject writes.
+            with tempfile.NamedTemporaryFile(dir=project,prefix=".evren-check-") as check:
+                check.write(b"1")
+                check.flush()
+        except (FileNotFoundError,NotADirectoryError,RuntimeError):
+            return self.project_options("Bu klasör bulunamadı. Başka bir klasör seç veya yeni bir proje oluştur.")
+        except PermissionError:
+            return self.project_options("Bu klasöre dosya kaydetme iznin yok. Kendi hesabında bir proje klasörü kullan.")
+        except OSError:
+            return self.project_options("Bu klasöre dosya kaydedilemedi. Boş disk alanını kontrol et veya başka bir klasör seç.")
+        self.project=project
         self.lookup()
     def lookup(self,checking=False):
         self.page("Anahtarlık kontrol ediliyor…",n=1)

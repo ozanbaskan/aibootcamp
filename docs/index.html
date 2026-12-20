@@ -82,11 +82,13 @@
 <div class="screen" id="pardus"><details><summary>Pardus ve Linux • Codex terminalde açılıyorsa bu yolu izle</summary>
 <div class="steps"><div><h3>1. Terminal seçeneğini bul</h3>
 <p>Terminalde <code>codex --version</code> bir sürüm gösteriyorsa ChatGPT masaüstü kurulumunu atla. Asistanı kullanmak için grafik masaüstü gerekli.</p>
-<p><a href="indir/EVREN-Asistan-5-Linux.deb" download>Linux 5.1 paketini indir</a> ve paket kurucuyla yükle. Önceki sürüm varsa güncelle. EVREN anahtarın yoksa <a href="#adim-2">2–8. adımları</a> izle.</p>
+<p><a href="indir/EVREN-Asistan-5-Linux.deb" download>Linux 5.1-3 paketini indir</a> ve paket kurucuyla yükle. Önceki sürüm varsa güncelle. EVREN anahtarın yoksa <a href="#adim-2">2–8. adımları</a> izle.</p>
 <img loading="lazy" width="820" height="550" src="img/linux-choice.png" alt="ChatGPT masaüstü ve Codex terminali yan yana sunuluyor">
 <p>Uygulamalar menüsünden EVREN Asistan’ı aç. İki seçenek görüyorsan <b>ChatGPT masaüstü</b> veya <b>Codex terminali</b> düğmesine bas. Terminale devam etmek için sağdaki düğmeyi seç.</p><p>Yalnızca Codex CLI kuruluysa <b>EVREN’i kur · Terminal</b> görünür. <a href="img/linux-terminal.png" target="_blank" rel="noopener">Tek seçenekli ekranı gör</a></p></div>
 <div><h3>2. Projeni aç ve modeli kontrol et</h3>
-<p>Belgeler içinde <b>İlk Sitem</b> gibi kendine ait bir klasör oluştur ve seç. Anahtarını yalnızca asistanın anahtar alanına gir. Ortak hesapta kaydetme.</p>
+<p>Belgeler içinde <b>İlk Sitem</b> gibi kendine ait bir klasör seç. Ev klasörünü seçtiysen <b>Yeni proje oluştur ve devam et</b> düğmesiyle boş bir proje açabilirsin. Önceki projeni açmak için <b>Başka klasör seç</b> düğmesine bas.</p>
+<img loading="lazy" width="820" height="550" src="img/linux-project.png" alt="Proje klasörü seçilemediğinde yeni proje oluşturma ve başka klasör seçme seçenekleri">
+<p> Anahtarını yalnızca asistanın anahtar alanına gir. Ortak hesapta kaydetme.</p>
 <p>Yeni terminalde klasöre güvenmen istenirse seçtiğin klasör olduğunu kontrol et. Codex’e <code>/status</code> yaz. <b>Model provider</b> satırında <b>evren</b>, <b>Directory</b> satırında proje klasörün görünmeli.</p>
 <img loading="lazy" width="816" height="293" src="img/linux-status.png" alt="Codex /status çıktısında EVREN modeli, evren sağlayıcısı ve İlk Sitem proje klasörü">
 <p>İlk mesajını yazabilirsin. Örneğin “Bu klasörde tek sayfalık bir tanıtım sitesi oluştur.” Eski sohbetlerine <code>/resume</code> ile ulaşabilirsin.</p>
@@ -110,7 +112,7 @@ if(kind==='linux'){
 addEventListener('hashchange',showPardus);
 showPardus();
 const labels={win:'Windows için indir',mac:'Mac M serisi için indir',linux:'Pardus / Debian için indir'};
-const hints={win:'ZIP’in tamamını ayıkla ve EVREN Asistan.exe dosyasını aç.',mac:'Yalnızca M serisi işlemciler için.  menüsünde Bu Mac Hakkında bölümünden çipi kontrol et. Intel Mac desteklenmiyor.',linux:'Linux 5.1 • ChatGPT masaüstü veya Codex CLI ile çalışır. Terminal için aşağıdaki Pardus adımlarını aç.'};
+const hints={win:'ZIP’in tamamını ayıkla ve EVREN Asistan.exe dosyasını aç.',mac:'Yalnızca M serisi işlemciler için.  menüsünde Bu Mac Hakkında bölümünden çipi kontrol et. Intel Mac desteklenmiyor.',linux:'Linux 5.1-3 • ChatGPT masaüstü veya Codex CLI ile çalışır. Terminal için aşağıdaki Pardus adımlarını aç.'};
 if(kind){byId('pick').hidden=false;byId('pick').href=byId(kind).href;byId('package-name').textContent=labels[kind];byId('pick').setAttribute('aria-label','EVREN Asistan • '+labels[kind]);byId('reason').textContent=hints[kind]}
 else if(mobile)byId('reason').textContent='Kurulumu bilgisayarında yap. Bilgisayarına uygun paketi seç.';
 const dialog=document.querySelector('dialog'),full=dialog.querySelector('img');

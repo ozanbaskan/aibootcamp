@@ -4,7 +4,7 @@
 
 **ChatGPT masaüstü uygulaması zaten kuruluysa ve sol üst menüde Codex görünüyorsa ilk adımı atlayın.** [EVREN Asistan’ı indirin](https://ozanbaskan.github.io/aibootcamp/#indir) ve görsel rehber için aşağı kaydırın.
 
-**Pardus ve Linux’ta Codex terminalde açılıyorsa ChatGPT masaüstü kurulumu atlanabilir.** [Linux 5.1 paketini indirin](docs/indir/EVREN-Asistan-5-Linux.deb?raw=true) ve [görsel terminal adımlarını izleyin](https://ozanbaskan.github.io/aibootcamp/#pardus). Eski DEB kurulumunun üzerine güncelleme yapabilirsiniz.
+**Pardus ve Linux’ta Codex terminalde açılıyorsa ChatGPT masaüstü kurulumu atlanabilir.** [Linux 5.1-3 paketini indirin](docs/indir/EVREN-Asistan-5-Linux.deb?raw=true) ve [görsel terminal adımlarını izleyin](https://ozanbaskan.github.io/aibootcamp/#pardus). Eski DEB kurulumunun üzerine güncelleme yapabilirsiniz.
 
 Diğer durumlarda önce [ChatGPT masaüstü uygulamasını indirin](https://chatgpt.com/download/) ve kurun. Uygulamayı açıp sol üst menüde Codex’i kontrol edin. Tarayıcıdan ChatGPT’ye giriş yapmak yeterli değildir.
 
@@ -14,7 +14,7 @@ EVREN Asistan, ChatGPT masaüstü uygulamasını ayrı bir ders profiliyle açar
 
 1. Grafik masaüstünde bir terminal açıp `codex --version` ile Codex CLI kurulumunu kontrol edin. Asistan Codex CLI’ı kendisi kurmaz.
 2. Uygulamalar menüsünde EVREN Asistan’ı açın. Yalnızca CLI varsa **EVREN’i kur · Terminal** görünür. İkisi de kuruluysa **ChatGPT masaüstü** veya **Codex terminali** seçeneklerinden birini seçin. Terminal için aşağıdaki adımlarla devam edin.
-3. Kendi projenize ait bir klasör seçin. Anahtar sorulursa yalnızca asistanın anahtar alanına girin. Açık ChatGPT ve Codex oturumları terminal yolunda kapatılmaz.
+3. Kendi projenize ait bir klasör seçin. Ev klasörü veya yazılamayan bir dizin seçtiyseniz **Yeni proje oluştur ve devam et** ya da **Başka klasör seç** düğmesini kullanın. Eski sürümde E131 görüyorsanız Linux 5.1-3 paketine güncelleyin. Anahtar sorulursa yalnızca asistanın anahtar alanına girin. Açık ChatGPT ve Codex oturumları terminal yolunda kapatılmaz.
 4. Yeni terminalde `/status` ile model sağlayıcısının `evren` ve klasörün doğru olduğunu kontrol edin. Eski sohbetleri aynı proje klasöründe `/resume` ile açabilirsiniz.
 
 ![Masaüstü ve terminal seçenekleri](docs/img/linux-choice.png)

@@ -94,6 +94,44 @@ class Tests(unittest.TestCase):
                 lookup.assert_called_once()
                 self.assertEqual(app.project,e.ROOT.resolve())
             stop.assert_not_called()
+    @unittest.skipIf(e.MAC,"Linux only")
+    def test_project_recovery(self):
+        home=e.ROOT
+        home.mkdir()
+        root=e.tk.Tk()
+        self.addCleanup(root.destroy)
+        app=e.Assistant(root)
+        def button(text):
+            return next(w for w in app.body.winfo_children() if isinstance(w,e.tk.Button) and w["text"]==text)
+        with patch.object(Path,"home",return_value=home),patch.object(app,"lookup") as lookup:
+            existing=home/"EVREN-Projem"
+            existing.mkdir()
+            (existing/"site.txt").write_text("kalsın")
+            alias=home/"ev"
+            alias.symlink_to(home)
+            for folder in (home,alias,Path("/"),home/"yok"):
+                app.use_project(folder)
+                button("Başka klasör seç")
+                lookup.assert_not_called()
+            self.assertFalse((home/"EVREN-Projem-2").exists())
+            button("Yeni proje oluştur ve devam et").invoke()
+            lookup.assert_called_once()
+            self.assertEqual(app.project,home/"EVREN-Projem-2")
+            self.assertEqual(list(app.project.iterdir()),[])
+            self.assertEqual((existing/"site.txt").read_text(),"kalsın")
+            lookup.reset_mock()
+            with patch.object(e.tempfile,"NamedTemporaryFile",side_effect=PermissionError):
+                app.use_project(existing)
+                lookup.assert_not_called()
+            with patch.object(e.filedialog,"askdirectory",return_value=str(existing)):
+                button("Başka klasör seç").invoke()
+                lookup.assert_called_once()
+                self.assertEqual(app.project,existing)
+            lookup.reset_mock()
+            with patch.object(Path,"mkdir",side_effect=PermissionError):
+                app.new_project()
+                button("Başka klasör seç")
+                lookup.assert_not_called()
     def test_interface(self):
         root=e.tk.Tk()
         self.addCleanup(root.destroy)
