@@ -291,19 +291,12 @@ class Assistant:
         self.token=""
         self.page("Yardım",why)
         self.txt("Eğitmenine yalnızca hata kodunu ilet. Anahtarını paylaşma.")
-        self.btn("Destek iste",lambda:self.request_help(why[:4]))
         self.btn("Anahtar yönetimi",self.keys)
         self.btn("Ana menü",self.home,True)
-    def request_help(self,code=""):
-        osname="macOS" if MAC else "Linux"
-        if not MAC and Path("/etc/pardus-release").exists():osname="Pardus"
-        query="&code="+code if re.fullmatch("E[0-9]{3}",code) else ""
-        webbrowser.open("https://ozanbaskan.github.io/aibootcamp/?os="+osname+query+"#talep")
     def support(self):
         self.page("Uzaktan yardım  ·  RustDesk","Eğitmenini doğrula ve özel dosyalarını kapat. RustDesk’te sadece cihaz kimliğini özel olarak ilet. Şifre veya API anahtarı paylaşma.")
         self.txt("Bağlantıyı kendin kabul et. Klavye ve fare izni eğitmenine komut çalıştırma yetkisi verir. İş bitince bağlantıyı kes ve RustDesk’i kapat.")
-        self.btn("Destek iste",self.request_help,True)
-        self.btn("RustDesk’i aç",self.open_support)
+        self.btn("RustDesk’i aç",self.open_support,True)
         self.btn("Resmî kurulum sayfası",lambda:webbrowser.open(STORE))
         self.btn("Ana menü",self.home)
     def open_support(self):
