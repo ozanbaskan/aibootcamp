@@ -1,8 +1,10 @@
 # EVREN Asistan 5.0
 
-[Öğrenci rehberi ve indirmeler](https://ozanbaskan.github.io/aibootcamp/) · [26 sayfalık PDF](https://ozanbaskan.github.io/aibootcamp/EVREN-Rehber.pdf)
+[Öğrenci rehberi ve indirmeler](https://ozanbaskan.github.io/aibootcamp/) · [27 sayfalık PDF](https://ozanbaskan.github.io/aibootcamp/EVREN-Rehber.pdf)
 
-Asistan, Codex içeren ChatGPT masaüstü uygulamasını ayrı bir EVREN ders profiliyle açar. Önceden kurulu ChatGPT gerekir. Normal ChatGPT ayarlarına yazmaz. Geçiş yapmadan önce çalışmanızı kaydedin. Açık ChatGPT ve ona bağlı Codex işlemleri, onay verdiğinizde zorla kapatılır.
+**İlk adım zorunludur.** [ChatGPT masaüstü uygulamasını indirin](https://chatgpt.com/download/) ve kurun. Uygulamayı açıp sol üst menüde Codex’i kontrol edin. Tarayıcıdan ChatGPT’ye giriş yapmak yeterli değildir.
+
+EVREN Asistan, ChatGPT masaüstü uygulamasını ayrı bir ders profiliyle açar. Normal ChatGPT ayarlarına yazmaz. Geçiş yapmadan önce çalışmanızı kaydedin. Açık ChatGPT ve ona bağlı Codex işlemleri, onay verdiğinizde zorla kapatılır.
 
 ## Öğretmenler için
 
