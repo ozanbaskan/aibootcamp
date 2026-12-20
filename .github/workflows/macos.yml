@@ -1,0 +1,34 @@
+name: EVREN macOS
+on:
+  push:
+    branches: [test/evren-macos-5]
+    paths: [evren.py, test_evren.py, .github/workflows/macos.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test interface, profiles and temporary Keychain item
+        run: |
+          python -m unittest -v test_evren
+          python evren.py --self-test
+      - name: Build windowed application
+        run: |
+          python -m pip install pyinstaller==6.16.0
+          python -m PyInstaller --noconfirm --windowed --name "EVREN Asistan" evren.py
+          "dist/EVREN Asistan.app/Contents/MacOS/EVREN Asistan" --self-test
+          ditto -c -k --keepParent "dist/EVREN Asistan.app" EVREN-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EVREN-macOS-Apple-Silicon
+          path: EVREN-macOS.zip
+
