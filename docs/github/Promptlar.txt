@@ -30,7 +30,7 @@ Düz HTML sitemde Pages kaynağı [dal / klasör]. Dosya listem [liste]. Adreste
 1.19  /  EVREN · Codex  /  ev-auto
 Kendi proje klasörümdeki index.html dosyasını güncelle. Önce geçerli dalın ekip/deneme olduğunu ve çalışma alanının temiz olduğunu kontrol et. Değilse dur. Dosyada sadece <p>Gökyüzünü keşfet.</p> satırını <p>Bu gece Ay’ı bul!</p> olarak değiştir. Başka hiçbir dosyaya dokunma. git diff ile tek satır değiştiğini doğrula ve sonucu göster. Commit, push, ağ ve GitHub CLI kullanma.
 
-2.04  /  Ortak dosya  /  AGENTS.md
+2.06  /  Ortak dosya  /  AGENTS.md
 # Gece Atlası • Ekip kuralları
 
 - Önce görevini, geçerli dalı ve değişecek dosyaları söyle. main üzerinde değişiklik yapma.
@@ -41,17 +41,17 @@ Kendi proje klasörümdeki index.html dosyasını güncelle. Önce geçerli dal�
 - Yalnızca görev dalına gönder. Force push, reset, dal silme ve otomatik birleştirme yapma.
 - Çakışmada iki öneriyi göster, ekip kararını bekle. PR için değişikliği ve kontrol adımlarını özetle.
 
-2.05  /  EVREN · Codex  /  ev-check
+2.07  /  EVREN · Codex  /  ev-check
 Yalnızca proje klasöründeki index.html ve AGENTS.md dosyalarını oku. Ana başlığı, kart başlığını ve ekipte main dalı için geçerli kuralı yaz. Dosyaları okuyamazsan bunu açıkça söyle. Dosya değiştirme, ağ veya Git işlemi yapma.
 
-2.07  /  EVREN · Codex  /  ev-team
+2.09  /  EVREN · Codex  /  ev-team
 Gece Atlası ekibinde ekip/aciklama dalından sorumluyum. Yalnızca <p>Bu gece Ay’ı bul!</p> satırını <p>Bu gece Ay’ı bul ve çiz!</p> yapacağım. Arkadaşımın h2 satırına dokunma. Dosya veya Git işlemi yapmadan yeni HTML satırını, kısa bir commit mesajını ve bir kontrol cümlesini ver.
 
-2.08  /  ChatGPT Free  /  team-free
+2.10  /  ChatGPT Free  /  team-free
 Ekip kuralımız şu. Sadece kendi dalımda görevimi yapacağım, main dalına yazmayacağım. Arkadaşım açıklamayı değiştiriyor. Benim dalım ekip/ay. index.html içinde yalnızca <h2>Ay</h2> satırını “Ay rehberi” olarak güncelle. Yeni HTML satırını, kısa bir Türkçe commit başlığı ve pull request için bir kontrol cümlesi ver. GitHub işlemi yapma.
 
-2.13  /  EVREN · Codex  /  ev-merge
+2.17  /  EVREN · Codex  /  ev-merge
 İki dalda aynı satır farklı. İlkinde <h2>Ay rehberi</h2> var. İkincisinde <h2>Ay takvimi</h2> var. İki arkadaş “Ay rehberi ve takvimi” başlığında anlaştı. Yalnızca üzerinde anlaşılan tek HTML satırını ver. Dosya veya Git işlemi yapma.
 
-2.14  /  İki ajan için şablon  /  yeni-gorev
+2.18  /  İki ajan için şablon  /  yeni-gorev
 AGENTS.md kurallarını uygula. Görevim [görev], dalım [yeni dal], değiştirebileceğim yer [dosya ve bölüm]. Önce güncel main ile başladığımı ve kaydedilmemiş iş olmadığını denetle. Erişimin yoksa benden sadece gerekli satırları iste. Arkadaşımın bölümüne dokunma. Planı ve kontrol adımlarını göster. Onay bekle.

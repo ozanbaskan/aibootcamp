@@ -10,7 +10,7 @@ ChatGPT Free • chatgpt.com
 EVREN • Codex terminali • qwen3.8-flash-next
 Asistanın test kopyasında etkileşimsiz Codex oturumuyla aynı sayfanın HTML kodu, Pages adımları, tek paragraf değişikliği, AGENTS.md okuma, ekip/aciklama görevi ve çakışma çözümü denendi. İki modelin HTML çıktıları farklı olduğu için ortak çalışma örneği ChatGPT Free sürümünden başladı. EVREN’in alternatif sayfası ornek/evren içinde. Bağlı klasörde EVREN, ozanbaskan/gece-atlasi-atolye deposunu ve ekip/deneme dalını doğru tanıdı. İki ajan da Pages ayarlarını kendiliğinden değiştirmedi.
 
-GitHub • doğrulanan kayıtlar
+GitHub • gece-atlasi-atolye deposunda doğrulanan kayıtlar
 7184623   İlk HTML sayfası
 e065462   Tek paragraf güncellemesi
 d501950   AGENTS.md
@@ -21,6 +21,13 @@ c6dbeeb   Üç önerinin birleştiği sürüm
 
 GitHub web arayüzünde depo oluşturuldu, Pages etkinleştirildi, üçüncü PR açıldı, satır farkı, inceleme ve gerçek çakışma ekranları kontrol edildi. Web formunda kişisel e-posta göründüğü için dosya kayıtları ve son birleştirmeler Git üzerinden GitHub’ın noreply adresiyle yapıldı. İlk iki PR GitHub bağlantısıyla açıldı. GitHub CLI kullanılmadı. İlk sayfa, güncelleme ve ekip sürümü aynı Pages adresinde doğrulandı.
 
+GitHub • iki hesapla davet ve inceleme
+https://github.com/ozanbaskan8/test/pull/1
+Depo sahibi ozanbaskan8, ozanbaskan hesabını Collaborators sayfasından davet etti. Bildirim görünmediğinde Copy invite link ile davet açıldı. Katılımcı Accept invitation ile kabul etti. Yazma iznini ve üye listesini kontrol ettik. İlk sayfayı ve AGENTS.md dosyasını bu depoya da ekledik. Katılımcı ekip/ay dalında kart başlığını değiştirdi ve webden PR açtı. Depo sahibi dosya farkını inceleyip Approve ve Submit review ile onayladı. Kişisel e-posta görünmesin diye katılımcı hesabıyla Git üzerinden birleştirdik. GitHub inceleme durumu APPROVED, PR durumu Merged. Bu alıştırmada aynı kişinin iki ayrı hesabı kullanıldı.
+4e9cee6   Başlangıç
+a75d911   Yalnızca kart başlığı değişti
+286850e   İncelenen öneri main dalına katıldı
+
 Test sınırları
-Üyelik, e-posta ve davet ekranlarının bazıları temsili çizimlerdir. Yeni hesap oluşturulmadı. GitHub ek kimlik doğrulaması istediği için davet gönderme, ikinci hesabın kabulü ve bağımsız onay tamamlanamadı. Çalışma aynı hesapta ayrı dallarla sınandı. Kendi PR’ını onaylama seçeneğinin pasif olduğu görüldü. Şablon veya uyarlama diye işaretlenen metinler kendi projen için doldurulacak önerilerdir. Modeller yanıtlarında farklı kelimeler kullanabilir. Ekran görüntüleri içinde Türkçe tarayıcı çevirisi de var. Kod, dosya ve dal adlarında özgün yazımı koru.
+Üyelik ve e-posta doğrulamasında temsili çizimler kullanıldı. Hazır hesaplarla çalıştık. Davet, kabul ve onay ekranları gerçek testten alındı. Kendi PR’ını onaylama seçeneğinin pasif olduğu görüldü. Şablon veya uyarlama diye işaretlenen metinler kendi projen için doldurulacak önerilerdir. Modeller yanıtlarında farklı kelimeler kullanabilir. Ekran görüntüleri içinde Türkçe tarayıcı çevirisi de var. Kod, dosya ve dal adlarında özgün yazımı koru.
 Ek testte EVREN, ayrı bir Git kopyasında ilk paragrafı bizzat düzenledi. git diff yalnızca bir satırın değiştiğini gösterdi. Bu deneme doğrudan uzaktaki depoya gönderim yapmadı.
