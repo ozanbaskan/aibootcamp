@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b24">
+  <title>Yıldız Avı</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 50% 0%, #26336b 0%, #11183f 38%, #080b24 78%); display: grid; place-items: center; padding: 14px; }
+    .game { width: min(100%, 760px); display: flex; flex-direction: column; gap: 14px; }
+    header { text-align: center; }
+    h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.2rem); letter-spacing: .03em; }
+    .subtitle { margin: 4px 0 0; color: #bfcaff; font-size: .98rem; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: #ffffff12; border: 1px solid #ffffff24; border-radius: 16px; padding: 11px 14px; text-align: center; backdrop-filter: blur(8px); }
+    .stat span { display: block; color: #bfcaff; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
+    .stat strong { display: block; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.25; font-variant-numeric: tabular-nums; }
+    #time { color: #ffe27a; }
+    .arena { position: relative; height: min(56svh, 440px); min-height: 270px; overflow: hidden; border: 1px solid #8b9cff55; border-radius: 22px; background: radial-gradient(2px 2px at 12% 18%, #fff 98%, transparent), radial-gradient(1.5px 1.5px at 72% 24%, #fff 98%, transparent), radial-gradient(2px 2px at 44% 72%, #fff 98%, transparent), radial-gradient(1px 1px at 87% 83%, #fff 98%, transparent), linear-gradient(145deg, #111b4a, #080d2c 70%); box-shadow: 0 18px 55px #0006, inset 0 0 50px #5065d522; touch-action: manipulation; }
+    .arena::before, .arena::after { content: ""; position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 85px 44px #ffffffaa, 160px 110px #ffffff88, 240px 35px #ffffffaa, 330px 170px #ffffff77, 410px 75px #ffffffaa, 510px 125px #ffffff88, 620px 40px #ffffffaa, 690px 220px #ffffff77; pointer-events: none; }
+    .star { position: absolute; border: 0; padding: 0; width: 48px; height: 48px; display: grid; place-items: center; background: transparent; color: #ffe56b; font-size: 38px; line-height: 1; cursor: pointer; user-select: none; filter: drop-shadow(0 0 8px #ffd84d) drop-shadow(0 0 18px #ffb52d); animation: twinkle 1.15s ease-in-out infinite alternate; -webkit-tap-highlight-color: transparent; }
+    .star:active { transform: scale(.78); }
+    @keyframes twinkle { from { opacity: .78; } to { opacity: 1; filter: drop-shadow(0 0 12px #ffe56b) drop-shadow(0 0 23px #ffb52d); } }
+    .controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    button.action { border: 0; border-radius: 999px; padding: 13px 25px; font: inherit; font-weight: 750; color: #172044; background: linear-gradient(135deg, #ffe98a, #ffb938); box-shadow: 0 6px 20px #ffbd3b33; cursor: pointer; min-width: 150px; }
+    button.action:focus-visible, .star:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    button.action:disabled { opacity: .55; cursor: default; }
+    .message { text-align: center; min-height: 1.5em; margin: 0; color: #cbd4ff; font-size: .92rem; }
+    .pop { position: absolute; pointer-events: none; color: #fff1a6; font-weight: 800; font-size: 1.1rem; animation: rise .65s ease-out forwards; text-shadow: 0 2px 8px #ffb52d; }
+    @keyframes rise { to { transform: translateY(-35px); opacity: 0; } }
+    @media (max-height: 650px) { .game { gap: 8px; } .arena { height: 48svh; min-height: 220px; } h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <header><h1>✨ Yıldız Avı</h1><p class="subtitle">30 saniyede olabildiğince çok yıldız yakala!</p></header>
+    <section class="stats" aria-label="Oyun bilgileri">
+      <div class="stat"><span>Puan</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Kalan süre</span><strong id="time">30</strong></div>
+    </section>
+    <section class="arena" id="arena" aria-label="Yıldızların belirdiği oyun alanı">
+      <div id="overlay" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#dce4ff;pointer-events:none"><div><div style="font-size:2.8rem">🌠</div><strong>Hazır mısın?</strong><br><small>Başlat'a dokun ve yıldızları yakala.</small></div></div>
+    </section>
+    <div class="controls"><button class="action" id="start">Oyunu Başlat</button></div>
+    <p class="message" id="message" aria-live="polite">Her yıldız 1 puan kazandırır.</p>
+  </main>
+<script>
+(() => {
+  const arena = document.getElementById('arena'), scoreEl = document.getElementById('score'), timeEl = document.getElementById('time');
+  const startBtn = document.getElementById('start'), message = document.getElementById('message'), overlay = document.getElementById('overlay');
+  let score = 0, remaining = 30, running = false, timer = null, spawnTimer = null;
+  function moveStar(star) {
+    const pad = 8, size = 48, maxX = Math.max(pad, arena.clientWidth - size - pad), maxY = Math.max(pad, arena.clientHeight - size - pad);
+    star.style.left = (pad + Math.random() * (maxX - pad)) + 'px'; star.style.top = (pad + Math.random() * (maxY - pad)) + 'px';
+  }
+  function addStar() {
+    if (!running) return;
+    const star = document.createElement('button'); star.className = 'star'; star.type = 'button'; star.textContent = '★'; star.setAttribute('aria-label', 'Yıldız: 1 puan'); moveStar(star);
+    star.addEventListener('click', () => {
+      if (!running || !star.isConnected) return;
+      score++; scoreEl.textContent = score;
+      const pop = document.createElement('span'); pop.className = 'pop'; pop.textContent = '+1'; pop.style.left = star.style.left; pop.style.top = star.style.top;
+      arena.appendChild(pop); setTimeout(() => pop.remove(), 700); star.remove(); addStar();
+    });
+    arena.appendChild(star);
+  }
+  function endGame() {
+    running = false; clearInterval(timer); clearInterval(spawnTimer); arena.querySelectorAll('.star').forEach(s => s.remove());
+    overlay.style.display = 'grid'; overlay.innerHTML = `<div><div style="font-size:2.8rem">🏆</div><strong>Süre doldu!</strong><br><small>Toplam puanın: ${score}</small></div>`;
+    startBtn.disabled = false; startBtn.textContent = 'Tekrar Oyna'; message.textContent = `Harika! ${score} yıldız yakaladın.`;
+  }
+  function startGame() {
+    clearInterval(timer); clearInterval(spawnTimer); score = 0; remaining = 30; running = true; scoreEl.textContent = '0'; timeEl.textContent = '30';
+    arena.querySelectorAll('.star, .pop').forEach(el => el.remove()); overlay.style.display = 'none'; startBtn.disabled = true; startBtn.textContent = 'Oyun sürüyor…'; message.textContent = 'Yıldızlara dokun veya tıkla!';
+    for (let i = 0; i < 5; i++) addStar();
+    spawnTimer = setInterval(() => { if (arena.querySelectorAll('.star').length < 7) addStar(); }, 850);
+    timer = setInterval(() => { remaining--; timeEl.textContent = remaining; if (remaining <= 0) endGame(); }, 1000);
+  }
+  startBtn.addEventListener('click', startGame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<meta name="description" content="Yıldız Avı - 30 saniyede kaç yıldız toplayabilirsin? Tek dosyalık, telefonda oynanabilir oyun.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Yıldız Avı · 30 Saniye</title>
+<style>
+:root{
+  --bg:#05060f;--ink:#eef2ff;--muted:#94a0c4;--gold:#ffd45e;--cyan:#67e8f9;
+  --card:rgba(13,17,34,.84);--line:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-ms-user-select:none}
+#app{position:fixed;inset:0;overflow:hidden;touch-action:none;-ms-touch-action:none;-webkit-touch-callout:none}
+#stage{display:block;width:100%;height:100%}
+
+#hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
+  pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+#hud.show{opacity:1;visibility:visible;transform:none}
+.chip{display:flex;flex-direction:column;justify-content:center;min-width:74px;padding:5px 12px;border-radius:14px;
+  background:rgba(9,13,26,.6);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.chip .label{font-size:10px;letter-spacing:.15em;color:var(--muted);font-weight:800}
+.chip strong{font-size:24px;line-height:1.08;font-variant-numeric:tabular-nums;color:var(--gold)}
+.chip strong.bump{animation:bump .22s ease-out}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
+.timer{flex:1;min-width:0}
+.timer-top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.14em;
+  color:var(--muted);margin-bottom:6px}
+#time{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#time.warn{color:#ff9090}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.10);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;border-radius:99px;transform-origin:left center;
+  background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.icon-btn{pointer-events:auto;width:44px;height:44px;flex:0 0 44px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(9,13,26,.6);color:var(--ink);font-size:18px;line-height:1;backdrop-filter:blur(6px);cursor:pointer;
+  transition:transform .12s ease}
+.icon-btn:active{transform:scale(.92)}
+#overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(5,6,15,.35),rgba(5,6,15,.88));
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:opacity .22s ease}
+#overlay.hidden{opacity:0;pointer-events:none}
+.card{width:100%;max-width:394px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;text-align:center;
+  padding:clamp(20px,5.2vw,30px);border-radius:24px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+  animation:pop .3s cubic-bezier(.2,.9,.3,1.35)}
+.card[hidden],.card.hide{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:11px;
+  letter-spacing:.16em;font-weight:900;color:#0b1020;background:linear-gradient(90deg,var(--gold),#fff0bd)}
+h1{margin:13px 0 6px;font-size:clamp(30px,9vw,42px);letter-spacing:.01em;
+  background:linear-gradient(95deg,#ffffff,var(--gold) 52%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 17px;color:var(--muted);font-size:14px;line-height:1.55}
+.rules{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none;text-align:left}
+.rules li{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#c7d0ec;padding:9px 12px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.rules i{font-style:normal;font-size:16px;width:20px;text-align:center;flex:0 0 20px}
+.rules b{color:var(--gold)}
+.btn{display:block;width:100%;min-height:54px;padding:15px 18px;border:0;border-radius:16px;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#0a0d1c;
+  background:linear-gradient(180deg,#ffe487,#ffc63d);touch-action:manipulation;
+  box-shadow:0 10px 26px rgba(255,193,60,.26),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 5px 14px rgba(255,193,60,.2)}
+.btn.ghost{margin-top:10px;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none}
+.hint{margin:14px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.big{font-size:clamp(62px,21vw,102px);line-height:1.02;margin:2px 0 0;font-weight:900;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#ffffff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:8px;margin:16px 0 18px}
+.stats div{flex:1;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.stats span{display:block;font-size:9.5px;letter-spacing:.13em;color:var(--muted);font-weight:900}
+.stats strong{display:block;font-size:19px;margin-top:4px;font-variant-numeric:tabular-nums}
+#record{display:none;margin:0 0 6px;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:#0b1020;
+  padding:5px 12px;border-radius:99px;background:linear-gradient(90deg,#7ef7c0,#67e8f9)}
+#record.on{display:inline-block;animation:bump .5s ease-out}
+.foot{margin:16px 0 0;font-size:11px;color:#6d78a0;letter-spacing:.05em}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,.big{color:var(--gold);background:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.btn,.icon-btn,.chip strong.bump{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <header id="hud">
+    <div class="chip"><span class="label">PUAN</span><strong id="score">0</strong></div>
+    <div class="timer">
+      <div class="timer-top"><span>SÜRE</span><span id="time">30,0</span></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <button id="pause-btn" class="icon-btn" type="button" aria-label="Duraklat">❚❚</button>
+    <button id="sound-btn" class="icon-btn" type="button" aria-label="Sesi aç kapat">🔊</button>
+  </header>
+
+  <div id="overlay">    <section class="card" id="card-menu">
+      <span class="badge">★ 30 SANİYE</span>
+      <h1>Yıldız Avı</h1>
+      <p class="sub">Gökyüzünde beliren yıldızlara dokun. Her yıldız <b>1 puan</b>, süre sadece 30 saniye.</p>
+      <ul class="rules">
+        <li><i>👆</i><span>Yıldızlara <b>parmağınla</b> ya da fareyle dokun.</span></li>
+        <li><i>⏱</i><span>Her yıldız kısa bir süre görünür kalır, <b>hızlı ol</b>.</span></li>
+        <li><i>🏆</i><span>Rekorun cihazında <b>otomatik kaydedilir</b>.</span></li>
+      </ul>
+      <button class="btn" id="start-btn" type="button">Başla</button>
+      <p class="hint">En iyi: <b id="best-menu">0</b> yıldız · Boşluk / Enter ile de başlar</p>
+    </section>
+
+    <section class="card" id="card-over" hidden>
+      <span class="badge">SÜRE DOLDU</span>
+      <p class="big" id="final-score">0</p>
+      <p class="sub" style="margin:6px 0 0">yıldız topladın</p>
+      <p id="record">YENİ REKOR</p>
+      <div class="stats">
+        <div><span>REKOR</span><strong id="final-best">0</strong></div>
+        <div><span>İSABET</span><strong id="final-acc">%100</strong></div>
+        <div><span>HIZ</span><strong id="final-rate">0,0</strong></div>
+      </div>
+      <button class="btn" id="again-btn" type="button">Tekrar oyna</button>
+      <button class="btn ghost" id="menu-btn" type="button">Ana menü</button>
+    </section>
+
+    <section class="card" id="card-pause" hidden>
+      <span class="badge">MOLA</span>
+      <h1>Molada</h1>
+      <p class="sub">Süre durdu. Hazır olduğunda devam et.</p>
+      <button class="btn" id="resume-btn" type="button">Devam et</button>
+      <button class="btn ghost" id="quit-btn" type="button">Baştan başla</button>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Yardımcılar ---------- */
+  var ROUND = 30000;
+  var TAU = Math.PI * 2;
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function dist(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return Math.sqrt(dx * dx + dy * dy); }
+  function setClass(el, cls, on) {
+    if (!el) return;
+    if (el.classList) { if (on) el.classList.add(cls); else el.classList.remove(cls); return; }
+    var re = new RegExp('(^|\\s)' + cls + '(\\s|$)');
+    if (on) { if (!re.test(el.className)) el.className = (el.className + ' ' + cls).replace(/^\s+/, ''); }
+    else { el.className = el.className.replace(re, ' ').replace(/\s+$/, ''); }
+  }
+  function nowMs() { return (window.Date && Date.now) ? Date.now() + 0 : new Date().getTime(); }
+  function backOut(t) { var c = 1.70158, s = c + 1; return 1 + s * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+
+  /* ---------- Ögeler ---------- */
+  var cvs = $('stage'), ctx = cvs.getContext('2d', { alpha: false });
+  var hud = $('hud'), scoreEl = $('score'), timeEl = $('time'), barEl = $('bar'), overlay = $('overlay');
+  var cards = { menu: $('card-menu'), over: $('card-over'), pause: $('card-pause') };
+  var elBest = $('best-menu'), elFinal = $('final-score'), elFinalBest = $('final-best'),
+      elAcc = $('final-acc'), elRate = $('final-rate'), elRecord = $('record'),
+      btnSound = $('sound-btn'), btnPause = $('pause-btn');
+
+  /* ---------- Kalıcı veri ---------- */
+  var KEY = 'yildiz-avi.v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify({ best: S.best, muted: S.muted })); } catch (e) {}
+  }
+
+  var S = {
+    mode: 'menu', score: 0, best: Number(saved.best) || 0, left: ROUND,
+    stars: [], parts: [], pops: [], rings: [], streaks: [],
+    spawn: 0, clock: 0, hits: 0, misses: 0, shake: 0, flash: 0,
+    muted: saved.muted === true, streakWait: 2200
+  };
+  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* ---------- Tuval ve arka plan ---------- */
+  var W = 0, H = 0, DPR = 1, bgGrad = null, vignette = null, nebulas = [], field = [];
+
+  function buildBackdrop() {
+    bgGrad = ctx.createLinearGradient(0, 0, W * 0.45, H);
+    bgGrad.addColorStop(0, '#0a1030');
+    bgGrad.addColorStop(0.45, '#070a1c');
+    bgGrad.addColorStop(1, '#04050e');
+
+    var cx = W * 0.5, cy = H * 0.5;
+    vignette = ctx.createRadialGradient(cx, cy, Math.min(W, H) * 0.35, cx, cy, Math.max(W, H) * 0.78);
+    vignette.addColorStop(0, 'rgba(0,0,0,0)');
+    vignette.addColorStop(1, 'rgba(0,0,0,.5)');
+
+    nebulas = [
+      neb(W * 0.2, H * 0.22, Math.max(W, H) * 0.42, '124,58,237'),
+      neb(W * 0.85, H * 0.35, Math.max(W, H) * 0.34, '14,116,144'),
+      neb(W * 0.4, H * 0.92, Math.max(W, H) * 0.36, '190,24,93')
+    ];
+
+    var n = clamp(Math.round(W * H / 8500), 70, 240);
+    field = [];
+    for (var i = 0; i < n; i++) {
+      field.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() < 0.82 ? 1 : 2,
+        p: Math.random() * TAU, s: rand(0.6, 2.4)
+      });
+    }
+  }
+
+  function neb(x, y, r, rgb) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(' + rgb + ',.30)');
+    g.addColorStop(0.5, 'rgba(' + rgb + ',.10)');
+    g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    return { x: x, y: y, r: r, g: g };
+  }
+
+  function layout() {
+    var w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+    DPR = clamp(window.devicePixelRatio || 1, 1, 3);
+    cvs.width = Math.round(w * DPR); cvs.height = Math.round(h * DPR);
+    cvs.style.width = w + 'px'; cvs.style.height = h + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    W = w; H = h;
+    buildBackdrop();
+    for (var i = 0; i < S.stars.length; i++) {
+      var s = S.stars[i], m = s.r + 8;
+      s.x = clamp(s.x, m, Math.max(m, W - m));
+      s.y = clamp(s.y, m + topPad(), Math.max(m, H - m));
+    }
+  }
+
+  function topPad() { return (hud.offsetHeight || 60) + 8; }
+
+  /* ---------- Yıldızlar ---------- */
+  var PALETTE = [[255, 212, 94], [103, 232, 249], [255, 255, 255], [196, 181, 253], [255, 170, 190]];
+
+  function addStar(prog) {
+    var base = clamp(Math.min(W, H) * 0.085, 19, 40);
+    var r = base * rand(0.78, 1.12), pad = r + 14;
+    var x = rand(pad, Math.max(pad, W - pad)), y = rand(pad + topPad(), Math.max(pad, H - pad));
+    for (var i = 0; i < 16; i++) {
+      var tx = rand(pad, Math.max(pad, W - pad)), ty = rand(pad + topPad(), Math.max(pad, H - pad));
+      var ok = true;
+      for (var j = 0; j < S.stars.length; j++) {
+        if (dist(S.stars[j].x, S.stars[j].y, tx, ty) < (S.stars[j].r + r) * 1.15) { ok = false; break; }
+      }
+      if (ok) { x = tx; y = ty; break; }
+    }
+    var c = PALETTE[(Math.random() * PALETTE.length) | 0];
+    S.stars.push({
+      x: x, y: y, r: r, age: 0, life: lerp(1550, 950, prog),
+      rot: rand(-0.3, 0.3), spin: rand(-0.8, 0.8),
+      c1: 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')',
+      c2: 'rgb(' + Math.round(c[0] * 0.45) + ',' + Math.round(c[1] * 0.45) + ',' + Math.round(c[2] * 0.6) + ')',
+      glow: 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',.85)',
+      rgb: c
+    });
+  }
+
+  function grow(s) {
+    var inT = 170, outT = 300;
+    if (s.age < inT) return Math.max(0.05, backOut(s.age / inT));
+    var rem = s.life - s.age;
+    return rem < outT ? clamp(rem / outT, 0, 1) : 1;
+  }
+
+  function starPath(r) {
+    var pts = 5, inner = 0.46;
+    ctx.beginPath();
+    for (var i = 0; i < pts * 2; i++) {
+      var rr = (i % 2) ? r * inner : r;
+      var a = -Math.PI / 2 + i * Math.PI / pts;
+      var x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+  }
+  /* ---------- Efektler ---------- */
+  function burst(x, y, c, n) {
+    var count = reduceMotion ? 6 : (n || 18);
+    for (var i = 0; i < count; i++) {
+      var a = rand(0, TAU), sp = rand(60, 300);
+      S.parts.push({
+        x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+        age: 0, life: rand(380, 780), size: rand(1.6, 4.2), c: c
+      });
+    }
+  }
+
+  function updateEffects(dt) {
+    var sec = dt / 1000;
+    var i, o;
+    for (i = S.parts.length - 1; i >= 0; i--) {
+      o = S.parts[i]; o.age += dt;
+      if (o.age >= o.life) { S.parts.splice(i, 1); continue; }
+      o.vy += 210 * sec; o.x += o.vx * sec; o.y += o.vy * sec;
+      o.vx *= 0.985; o.vy *= 0.985;
+    }
+    for (i = S.pops.length - 1; i >= 0; i--) {
+      o = S.pops[i]; o.age += dt; if (o.age >= o.life) S.pops.splice(i, 1);
+    }
+    for (i = S.rings.length - 1; i >= 0; i--) {
+      o = S.rings[i]; o.age += dt; if (o.age >= o.life) S.rings.splice(i, 1);
+    }
+    S.streakWait -= dt;
+    if (S.streakWait <= 0 && !reduceMotion) {
+      S.streakWait = rand(4200, 9000);
+      var dir = rand(Math.PI * 0.1, Math.PI * 0.32);
+      S.streaks.push({
+        x: rand(-W * 0.1, W * 0.7), y: rand(H * 0.03, H * 0.42),
+        ux: Math.cos(dir), uy: Math.sin(dir), speed: rand(520, 900), age: 0, life: rand(600, 950)
+      });
+    }
+    for (i = S.streaks.length - 1; i >= 0; i--) {
+      o = S.streaks[i]; o.age += dt;
+      o.x += o.ux * o.speed * sec; o.y += o.uy * o.speed * sec;
+      if (o.age >= o.life || o.x > W + 140 || o.y > H + 140) S.streaks.splice(i, 1);
+    }
+    if (S.shake > 0) S.shake = Math.max(0, S.shake - dt * 0.014);
+    if (S.flash > 0) S.flash = Math.max(0, S.flash - dt / 450);
+  }
+
+  /* ---------- Güncelleme ---------- */
+  function update(dt) {
+    S.clock += dt / 1000;
+    updateEffects(dt);
+    if (S.mode !== 'playing') return;
+
+    S.left -= dt;
+    if (S.left <= 0) { S.left = 0; syncHud(); endRound(); return; }
+
+    var prog = 1 - S.left / ROUND;
+    S.spawn -= dt;
+    var cap = 3 + Math.round(3 * prog);
+    if (S.spawn <= 0 && S.stars.length < cap) {
+      addStar(prog);
+      S.spawn = lerp(560, 255, prog) * rand(0.72, 1.22);
+    }
+    for (var i = S.stars.length - 1; i >= 0; i--) {
+      var s = S.stars[i];
+      s.age += dt; s.rot += s.spin * (dt / 1000);
+      if (s.age >= s.life) S.stars.splice(i, 1);
+    }
+    syncHud();
+  }
+
+  /* ---------- Çizim ---------- */
+  function render() {
+    ctx.save();
+    if (S.shake > 0.2) ctx.translate(rand(-S.shake, S.shake), rand(-S.shake, S.shake));
+
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(-26, -26, W + 52, H + 52);
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < nebulas.length; i++) {
+      var n = nebulas[i];
+      ctx.fillStyle = n.g; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, TAU); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    ctx.fillStyle = '#dfe8ff';
+    for (var j = 0; j < field.length; j++) {
+      var f = field[j];
+      ctx.globalAlpha = 0.18 + 0.42 * (0.5 + 0.5 * Math.sin(S.clock * f.s + f.p));
+      ctx.fillRect(f.x, f.y, f.r, f.r);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.lineCap = 'round';
+    for (var k = 0; k < S.streaks.length; k++) {
+      var st = S.streaks[k], ta = Math.sin(Math.PI * clamp(st.age / st.life, 0, 1));
+      var tx = st.x - st.ux * 120, ty = st.y - st.uy * 120;
+      var lg = ctx.createLinearGradient(st.x, st.y, tx, ty);
+      lg.addColorStop(0, 'rgba(255,255,255,' + (0.85 * ta).toFixed(3) + ')');
+      lg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = lg; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(tx, ty); ctx.stroke();
+    }
+
+    for (var r2 = 0; r2 < S.rings.length; r2++) {
+      var g2 = S.rings[r2], rt = g2.age / g2.life;
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.32 * (1 - rt)).toFixed(3) + ')';
+      ctx.lineWidth = 2; ctx.beginPath();
+      ctx.arc(g2.x, g2.y, 10 + rt * 34, 0, TAU); ctx.stroke();
+    }
+    for (var m = 0; m < S.stars.length; m++) {
+      var s = S.stars[m], sc = grow(s);
+      if (sc <= 0.02) continue;
+      var r = s.r * sc;
+
+      var lifeLeft = clamp(1 - s.age / s.life, 0, 1);
+      ctx.strokeStyle = 'rgba(255,255,255,.16)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 1.55, -Math.PI / 2, -Math.PI / 2 + TAU * lifeLeft); ctx.stroke();
+
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.rot);
+      ctx.shadowColor = s.glow;
+      ctx.shadowBlur = reduceMotion ? 8 : 20;
+      var rg = ctx.createRadialGradient(-r * 0.3, -r * 0.34, r * 0.06, 0, 0, r * 1.06);
+      rg.addColorStop(0, '#fffdf3');
+      rg.addColorStop(0.45, s.c1);
+      rg.addColorStop(1, s.c2);
+      starPath(r);
+      ctx.fillStyle = rg; ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(1, r * 0.09);
+      ctx.strokeStyle = 'rgba(255,255,255,.7)';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (var p = 0; p < S.parts.length; p++) {
+      var o = S.parts[p], pt = 1 - o.age / o.life;
+      ctx.fillStyle = 'rgba(' + o.c[0] + ',' + o.c[1] + ',' + o.c[2] + ',' + (pt * 0.9).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.size * pt + 0.4, 0, TAU); ctx.fill();
+    }
+
+    ctx.textAlign = 'center';
+    for (var q = 0; q < S.pops.length; q++) {
+      var pp = S.pops[q], qt = pp.age / pp.life;
+      ctx.globalAlpha = 1 - qt;
+      ctx.font = '900 ' + Math.round(19 + qt * 9) + 'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+      ctx.fillStyle = '#ffe08a';
+      ctx.shadowColor = 'rgba(255,200,80,.9)'; ctx.shadowBlur = 14;
+      ctx.fillText(pp.text, pp.x, pp.y - qt * 42);
+      ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+
+    if (S.flash > 0) {
+      ctx.fillStyle = 'rgba(255,230,160,' + (0.3 * S.flash).toFixed(3) + ')';
+      ctx.fillRect(-26, -26, W + 52, H + 52);
+    }
+    ctx.fillStyle = vignette;
+    ctx.fillRect(-26, -26, W + 52, H + 52);
+    ctx.restore();
+  }
+
+  /* ---------- Ses ---------- */
+  var AC = null;
+  function audio() {
+    if (S.muted) return null;
+    var Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    if (!AC) { try { AC = new Ctor(); } catch (e) { return null; } }
+    if (AC.state === 'suspended' && AC.resume) { AC.resume(); }
+    return AC;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    var ac = audio(); if (!ac) return;
+    var t0 = ac.currentTime + (delay || 0);
+    var osc = ac.createOscillator(), gain = ac.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+  }
+  function sndCatch(n) {
+    var f = 620 * Math.pow(1.03, Math.min(n, 26));
+    tone(f, 0.16, 'triangle', 0.11, 0);
+    tone(f * 2, 0.09, 'sine', 0.045, 0.01);
+  }
+  function sndMiss() { tone(170, 0.07, 'sine', 0.05, 0); }
+  function sndStart() { tone(520, 0.12, 'triangle', 0.08, 0); tone(784, 0.16, 'triangle', 0.07, 0.09); }
+  function sndEnd() { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.3, 'triangle', 0.085, i * 0.09); }); }
+  function buzz(pattern) {
+    if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
+  }
+  /* ---------- Arayuz ---------- */
+  var lastTimeText = '';
+  function syncHud() {
+    var frac = clamp(S.left / ROUND, 0, 1);
+    barEl.style.transform = 'scaleX(' + frac.toFixed(4) + ')';
+    var secs = Math.ceil(S.left / 100) / 10;
+    var txt = secs.toFixed(1).replace('.', ',');
+    if (txt !== lastTimeText) {
+      lastTimeText = txt;
+      timeEl.textContent = txt;
+      setClass(timeEl, 'warn', S.left <= 5000);
+    }
+  }
+  function showCard(name) {
+    Object.keys(cards).forEach(function (k) {
+      var on = (k === name);
+      cards[k].hidden = !on;
+      setClass(cards[k], 'hide', !on);
+    });
+    setClass(overlay, 'hidden', !name);
+  }
+  function refreshBest() { elBest.textContent = String(S.best); }
+
+  function startRound() {
+    S.mode = 'playing'; S.score = 0; S.hits = 0; S.misses = 0; S.left = ROUND;
+    S.stars.length = 0; S.parts.length = 0; S.pops.length = 0; S.rings.length = 0;
+    S.spawn = 120; S.flash = 0; S.shake = 0;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    scoreEl.textContent = '0';
+    lastTimeText = ''; syncHud();
+    hud.classList.add('show');
+    btnPause.textContent = '❚❚';
+    showCard(null);
+    addStar(0); addStar(0);
+    audio(); sndStart();
+  }
+
+  function endRound() {
+    S.mode = 'over';
+    var isRecord = S.score > S.best;
+    if (isRecord) { S.best = S.score; persist(); }
+    for (var i = 0; i < S.stars.length; i++) burst(S.stars[i].x, S.stars[i].y, S.stars[i].rgb, 8);
+    S.stars.length = 0;
+    var clicks = S.hits + S.misses;
+    elFinal.textContent = String(S.score);
+    elFinalBest.textContent = String(S.best);
+    elAcc.textContent = '%' + (clicks ? Math.round((S.hits / clicks) * 100) : 100);
+    elRate.textContent = (S.score / (ROUND / 1000)).toFixed(1).replace('.', ',');
+    setClass(elRecord, 'on', isRecord);
+    refreshBest();
+    hud.classList.remove('show');
+    showCard('over');
+    S.flash = 1;
+    sndEnd(); buzz([18, 60, 30]);
+  }
+
+  function toMenu() { S.mode = 'menu'; S.stars.length = 0; hud.classList.remove('show'); refreshBest(); showCard('menu'); }
+  function pauseRound() {
+    if (S.mode !== 'playing') return;
+    S.mode = 'pause'; btnPause.textContent = '▶'; showCard('pause');
+  }
+  function resumeRound() {
+    if (S.mode !== 'pause') return;
+    S.mode = 'playing'; btnPause.textContent = '❚❚'; showCard(null);
+  }
+  function toggleSound() {
+    S.muted = !S.muted;
+    btnSound.textContent = S.muted ? '🔇' : '🔊';
+    btnSound.setAttribute('aria-pressed', S.muted ? 'true' : 'false');
+    persist();
+    if (!S.muted) { audio(); tone(660, 0.1, 'triangle', 0.08, 0); }
+  }
+
+  /* ---------- Girdi ---------- */
+  function hit(x, y) {
+    if (S.mode !== 'playing') return;
+    var idx = -1, bestD = Infinity;
+    for (var i = S.stars.length - 1; i >= 0; i--) {
+      var s = S.stars[i], rr = s.r * grow(s);
+      if (rr < s.r * 0.3) continue;
+      var d = dist(x, y, s.x, s.y);
+      if (d <= s.r * 1.25 + 12 && d < bestD) { bestD = d; idx = i; }
+    }
+    if (idx >= 0) {
+      var st = S.stars[idx];
+      S.stars.splice(idx, 1);
+      S.score++; S.hits++;
+      scoreEl.textContent = String(S.score);
+      scoreEl.classList.remove('bump'); void scoreEl.offsetWidth; scoreEl.classList.add('bump');
+      burst(st.x, st.y, st.rgb, 18);
+      S.pops.push({ x: st.x, y: st.y - st.r * 0.5, age: 0, life: 620, text: '+1' });
+      S.shake = reduceMotion ? 0 : 4;
+      sndCatch(S.score); buzz(14);
+    } else {
+      S.misses++;
+      S.rings.push({ x: x, y: y, age: 0, life: 380 });
+      sndMiss();
+    }
+  }
+
+  function tap(cx, cy) {
+    var rect = cvs.getBoundingClientRect();
+    hit(cx - rect.left, cy - rect.top);
+  }
+  var lastTouchMs = 0;
+  if (window.PointerEvent) {
+    cvs.addEventListener('pointerdown', function (e) {
+      if (e.preventDefault) e.preventDefault();
+      tap(e.clientX, e.clientY);
+    }, false);
+  } else {
+    cvs.addEventListener('touchstart', function (e) {
+      lastTouchMs = nowMs();
+      var ts = e.changedTouches || e.touches || [];
+      for (var i = 0; i < ts.length; i++) tap(ts[i].clientX, ts[i].clientY);
+      if (e.preventDefault) e.preventDefault();
+    }, false);
+    cvs.addEventListener('mousedown', function (e) {
+      if (nowMs() - lastTouchMs < 700) return;
+      tap(e.clientX, e.clientY);
+    }, false);
+  }
+  cvs.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); });
+
+  $('start-btn').addEventListener('click', startRound);
+  $('again-btn').addEventListener('click', startRound);
+  $('menu-btn').addEventListener('click', toMenu);
+  $('resume-btn').addEventListener('click', resumeRound);
+  $('quit-btn').addEventListener('click', startRound);
+  btnPause.addEventListener('click', function () { S.mode === 'pause' ? resumeRound() : pauseRound(); });
+  btnSound.addEventListener('click', toggleSound);
+
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      if (S.mode === 'menu' || S.mode === 'over') startRound();
+      else if (S.mode === 'pause') resumeRound();
+    } else if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+      S.mode === 'pause' ? resumeRound() : pauseRound();
+    } else if (e.key === 'm' || e.key === 'M') {
+      toggleSound();
+    }
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && S.mode === 'playing') pauseRound();
+  });
+  window.addEventListener('blur', function () { if (S.mode === 'playing') pauseRound(); });
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 120);
+  });
+  window.addEventListener('orientationchange', function () { setTimeout(layout, 220); });
+
+  /* ---------- Ana döngü ---------- */
+  var last = 0;
+  function frame(now) {
+    if (!last) last = now;
+    var dt = Math.min(50, now - last);
+    last = now;
+    update(dt);
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  layout();
+  btnSound.textContent = S.muted ? '🔇' : '🔊';
+  refreshBest();
+  syncHud();
+  showCard('menu');
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

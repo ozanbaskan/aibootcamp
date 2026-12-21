@@ -1,5 +1,22 @@
 GİTHUB ATÖLYESİ  /  UYGULAMA NOTLARI
 
+YILDIZ AVI  /  İKİ AYRI OYUN
+
+A · ChatGPT Free, web
+https://ozanbaskan8.github.io/yildiz-avi/
+Yeni bir sohbette 20 saniyelik oyun yaptırdık. Boş test hesabında GitHub eklentisini tüm depolar için bağladık. GitHub’da boş bir depo oluşturduk. Oyunu yapan ChatGPT sohbeti, onayımızla index.html dosyasını yükledi. Settings → Pages menüsünde GitHub Actions seçtik. Aynı sohbet yayın dosyasını ekledi. İlk turda yıldız yakalayıp puanı kontrol ettik. Son mesajla 30 saniyelik sürümü aynı adreste doğruladık. Hesabında yazma aracı yoksa sadece bağlantıyı vermek yükleme için yetmeyebilir.
+
+B · EVREN, Codex terminali, qwen3.8-flash-next
+https://ozanbaskan8.github.io/yildiz-evren/
+Windows’ta Git ve GitHub CLI kullanmadan çalıştık. EVREN oyunu hazırladı ve aynı oturumda güncelledi. Ajanın çalışma ortamında ağ izni kısıtlıydı. Gönderme penceresini ayrı terminalden açtık. Gönderimi Python aracı, GitHub’ın HTTP API’siyle yaptı. Yalnızca oyun deposuna izinli bir günlük anahtar kullandık. İlk yayında oyun ve yayın ayarı, ikincisinde sadece oyun değişti. İlk kayıt f09a2fd, yayın ayarı 55b0a25, güncelleme 663879b. Sayacı iki sürümde de canlı sayfada kontrol ettik. Test anahtarını sildik.
+
+Linux’ta Python 3.12.3 ile ilk gönderim, güncelleme ve değişikliksiz tekrar denendi. Bu denemede GitHub yanıtlarını taklit ettik. Okulun Pardus bilgisayarında gerçek anahtarla yayın testi yapılmadı.
+
+Üyelik adımları temsili çizimlerdir. GitHub ve ChatGPT’de bazı düğmeler İngilizce görünebilir. Anahtarını kimseye gönderme.
+
+AYRI EKİP ALIŞTIRMASI  /  GECE ATLASI
+Aşağıdaki notlar sadece bu alıştırma için geçerlidir.
+
 Deneme projesi
 https://github.com/ozanbaskan/gece-atlasi-atolye
 https://ozanbaskan.github.io/gece-atlasi-atolye/

@@ -1,57 +1,31 @@
-GİTHUB ATÖLYESİ • Kullandığın yoldaki metni kopyala. Şablonlarda örnek değerleri kendi bilgilerinle değiştir.
+YILDIZ AVI • [DEPO ADRESİ] yerine kendi GitHub bağlantını, [DEPO] yerine kullanıcı-adı/depo-adı yaz.
 
-1.06  /  ChatGPT Free  /  free1
-Bir okul projesi için yalnızca tek bir index.html kod bloğu ver. Başlık “Gece Atlası”, açıklama “Gökyüzünü keşfet.” olsun. Lacivert zemin, sarı ay simgesi ve mor bir kartta “Ay” başlığı kullan. CSS içeride, tüm içerik Türkçe, mobil uyumlu, harici bağlantısız ve 25 satırdan kısa olsun. Kişisel bilgi, JavaScript, açıklama ekleme.
+A01  /  Oyunu yap
+Tek dosyalık bir Yıldız Avı oyunu yap ve index.html olarak kaydet. 20 saniyede her tıkladığım yıldız 1 puan versin. Telefonda da oynansın.
 
-1.07  /  Bağlantı şablonu  /  erisim
-KULLANICI/DEPO içindeki main dalında index.html dosyasını okuyabiliyor musun? Okuyorsan h1 satırını dosya bağlantısıyla göster. Erişemiyorsan bunu söyle. Hiçbir değişiklik yapma.
+A09  /  Oyunu gönder
+Oyunumuzu [DEPO ADRESİ] depoma index.html olarak yükle. Ana dal main olsun.
 
-1.11  /  EVREN · Uyarlama  /  klon
-Git kuruluysa DEPO_HTTPS_ADRESI adresini yeni bir proje klasörüne klonla. Mevcut klasörün üstüne yazma. Hedef doluysa dur. GitHub CLI kullanma. Açmam gereken klasörü söyle. Parola veya anahtar isteme.
+A11  /  Yayını kur
+GitHub Pages için GitHub Actions seçtim. Oyunu her güncellemede yayınlayan dosyayı main’e ekle ve bana oyun linkini ver.
 
-1.11  /  EVREN · Codex  /  ev-link
-Bu klasörde Git durumunu salt okunur denetle. Kimlik bilgisi göstermeden origin'in sadece sahip/depo adını, dalı, değişiklik olup olmadığını ve index.html ana başlığını söyle. GitHub CLI kullanma. Dosya değiştirme, ağ isteği yapma. Emin olamadığın bilgiyi uydurma.
+A13  /  Oyunu değiştir
+Oyun süresini 30 saniye yap ve aynı depoya yükle. Oyun linkini değiştirme.
 
-1.12  /  ChatGPT Free  /  publish-web
-GitHub'da kendi Public depomda main dalının kökünde index.html olacak. Sitem düz HTML. Bu sohbette GitHub yazma yetkin ve depo adresim yok. Pages ayarını benim yerime değiştirmiş gibi yapma. GitHub web arayüzünden nasıl açacağımı ve güncellemeyi nasıl kontrol edeceğimi 5 kısa Türkçe adımda yaz. İngilizce düğme adlarını koru. Örnek site adresinde KULLANICI ve DEPO kullan.
+B02  /  Oyunu yap
+Tek dosyalık bir Yıldız Avı oyunu yap ve index.html olarak kaydet. 20 saniyede her tıkladığım yıldız 1 puan versin. Telefonda da oynansın.
 
-1.12  /  EVREN · Codex  /  ev-pages
-Bu proje, kökünde index.html olan basit bir HTML sitesi. GitHub Pages kaynağını main ve / (root) yaparak yayını açmak istiyorum. GitHub yönetim erişimin yoksa ayarı değiştirme, GitHub web ekranındaki düğmeleri sırayla göster. KULLANICI ve DEPO ile örnek yayın adresini ve ilk kontrolü yaz. GitHub CLI kullanma. Dört kısa adım yeterli.
+B07  /  EVREN’e yaz
+Git kurmadan oyunu göndermek için bu klasördeki yayinla.py dosyasını [DEPO] için aç. Anahtarı ben gireceğim.
 
-1.16  /  ChatGPT Free  /  web-update
-Bir önceki Gece Atlası sayfasında yalnızca “Gökyüzünü keşfet.” yazısını “Bu gece Ay’ı bul!” yap. Diğer satırları değiştirme. GitHub web düzenleyicisinde arayacağım eski ve yerine koyacağım yeni HTML satırlarını iki ayrı kod bloğunda göster. Yayınladığını iddia etme.
+B07  /  Terminal • Pardus
+python3 -I yayinla.py [DEPO]
 
-1.16  /  EVREN · Codex  /  ev-update
-index.html içindeki <p>Gökyüzünü keşfet.</p> satırını “Bu gece Ay’ı bul!” olarak güncellemek istiyorum. Sadece yeni p satırını ver. Kaydetme veya Git işlemi yapma. Ardından sayfa yayımlandığında hangi metni kontrol edeceğimi yaz.
+B13  /  Süreyi değiştir
+Oyunun süresini 30 saniye yap ve index.html dosyasını kaydet.
 
-1.18  /  Tanı şablonu  /  hata
-Düz HTML sitemde Pages kaynağı [dal / klasör]. Dosya listem [liste]. Adreste [belirti] görüyorum. Actions sonucu [sonuç]. Yalnızca verdiğim kanıta göre ilk kontrolü ve nasıl düzelteceğimi açıkla. Eksik bilgi varsa tek soru sor.
+B15  /  Pardus / Linux • Terminal
+python3 -I yayinla.py [DEPO] --terminal
 
-1.19  /  EVREN · Codex  /  ev-auto
-Kendi proje klasörümdeki index.html dosyasını güncelle. Önce geçerli dalın ekip/deneme olduğunu ve çalışma alanının temiz olduğunu kontrol et. Değilse dur. Dosyada sadece <p>Gökyüzünü keşfet.</p> satırını <p>Bu gece Ay’ı bul!</p> olarak değiştir. Başka hiçbir dosyaya dokunma. git diff ile tek satır değiştiğini doğrula ve sonucu göster. Commit, push, ağ ve GitHub CLI kullanma.
-
-2.06  /  Ortak dosya  /  AGENTS.md
-# Gece Atlası • Ekip kuralları
-
-- Önce görevini, geçerli dalı ve değişecek dosyaları söyle. main üzerinde değişiklik yapma.
-- Yeni görev için temiz ve güncel main dalından ekip/gorev-adi dalını aç. Başkasının değişikliği varsa dur ve haber ver.
-- Yalnızca sana ayrılan satırları değiştir. Kimlik bilgisi, anahtar, .env veya kişisel veri ekleme.
-- index.html sayfasını küçük ve büyük ekranda kontrol et. Yapamadığın testi açıkça bildir.
-- Farkı ve önerilen commit mesajını göster. İnsan onayından önce commit veya push yapma.
-- Yalnızca görev dalına gönder. Force push, reset, dal silme ve otomatik birleştirme yapma.
-- Çakışmada iki öneriyi göster, ekip kararını bekle. PR için değişikliği ve kontrol adımlarını özetle.
-
-2.07  /  EVREN · Codex  /  ev-check
-Yalnızca proje klasöründeki index.html ve AGENTS.md dosyalarını oku. Ana başlığı, kart başlığını ve ekipte main dalı için geçerli kuralı yaz. Dosyaları okuyamazsan bunu açıkça söyle. Dosya değiştirme, ağ veya Git işlemi yapma.
-
-2.09  /  EVREN · Codex  /  ev-team
-Gece Atlası ekibinde ekip/aciklama dalından sorumluyum. Yalnızca <p>Bu gece Ay’ı bul!</p> satırını <p>Bu gece Ay’ı bul ve çiz!</p> yapacağım. Arkadaşımın h2 satırına dokunma. Dosya veya Git işlemi yapmadan yeni HTML satırını, kısa bir commit mesajını ve bir kontrol cümlesini ver.
-
-2.10  /  ChatGPT Free  /  team-free
-Ekip kuralımız şu. Sadece kendi dalımda görevimi yapacağım, main dalına yazmayacağım. Arkadaşım açıklamayı değiştiriyor. Benim dalım ekip/ay. index.html içinde yalnızca <h2>Ay</h2> satırını “Ay rehberi” olarak güncelle. Yeni HTML satırını, kısa bir Türkçe commit başlığı ve pull request için bir kontrol cümlesi ver. GitHub işlemi yapma.
-
-2.17  /  EVREN · Codex  /  ev-merge
-İki dalda aynı satır farklı. İlkinde <h2>Ay rehberi</h2> var. İkincisinde <h2>Ay takvimi</h2> var. İki arkadaş “Ay rehberi ve takvimi” başlığında anlaştı. Yalnızca üzerinde anlaşılan tek HTML satırını ver. Dosya veya Git işlemi yapma.
-
-2.18  /  İki ajan için şablon  /  yeni-gorev
-AGENTS.md kurallarını uygula. Görevim [görev], dalım [yeni dal], değiştirebileceğim yer [dosya ve bölüm]. Önce güncel main ile başladığımı ve kaydedilmemiş iş olmadığını denetle. Erişimin yoksa benden sadece gerekli satırları iste. Arkadaşımın bölümüne dokunma. Planı ve kontrol adımlarını göster. Onay bekle.
+B15  /  Windows • Terminal
+python -I yayinla.py [DEPO] --terminal
